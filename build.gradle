@@ -1,0 +1,119 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.143'
+}
+
+// ---------------------------------------------------------------------------------------------
+// Machine-specific absolute paths.
+//
+// These used to live in gradle.properties, which meant every machine that checked out the repository and
+// had a different drive letter had to rewrite tracked files - two commits exist purely for that, and they
+// fight each other on every pull. They now live in <repo>/local.properties, which is gitignored: one file
+// per machine, no tracked diff.
+//
+// Loaded here, right after the plugins block (Gradle allows nothing before it except buildscript and
+// pluginManagement), and written into ext because Project.property() consults ext before the
+// gradle.properties defaults - so the existing `project.tacz_jar_path` references below are unchanged.
+// ---------------------------------------------------------------------------------------------
+// Shared local.properties loader: keeps project.ext keys identical.
+apply from: new File(rootDir, 'gradle/hd2-local.gradle')
+// ---------------------------------------------------------------------------------------------
+
+
+// ============================================================
+// HD2Enemies build script
+// Minecraft : 1.21.1
+// NeoForge  : 21.1.249
+// GeckoLib  : 4.9.2   (compile only - provided at runtime)
+// TaCZ      : 1.1.8-hotfix-r6 (compile only - for the hurt event)
+// Java      : 21
+// ============================================================
+
+group = project.mod_group_id
+version = project.mod_version
+base.archivesName = project.mod_id
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+    withSourcesJar()
+}
+
+neoForge {
+    version = project.neoforge_version
+    validateAccessTransformers = true
+
+    runs {
+        client {
+            client()
+            gameDirectory = project.file('run/client')
+        }
+        server {
+            server()
+            gameDirectory = project.file('run/server')
+        }
+    }
+}
+
+repositories {
+    mavenLocal()
+    mavenCentral()
+}
+
+dependencies {
+    // Provided by the runtime mods folder on client / destroyer / worker.
+    // HD2Enemies never shades these.
+    compileOnly files(project.geckolib_jar_path)
+    compileOnly files(project.tacz_jar_path)
+    // HD2Weapons supplies weapon penetration metadata (one-way dependency:
+    // HD2Enemies -> HD2Weapons). Built jar is taken from the sibling project.
+    compileOnly fileTree(dir: project.hd2weapons_jar_dir, include: 'hd2weapons-*.jar', exclude: '*-sources.jar')
+    compileOnly fileTree(dir: project.hd2core_jar_dir, include: 'hd2core-*.jar', exclude: '*-sources.jar')
+
+    // Mixin annotation processor: generates the refmap without which NeoForge's
+    // mixin loader will not pick up hd2enemies.mixins.json in production.
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgs << '-Xlint:all,-serial,-processing'
+}
+
+tasks.withType(Javadoc).configureEach {
+    options.encoding = 'UTF-8'
+    options.addStringOption('Xdoclint:none', '-quiet')
+}
+
+tasks.named('processResources', ProcessResources).configure {
+    var expandProps = [
+            'minecraft_version'      : project.minecraft_version,
+            'minecraft_version_range': project.minecraft_version_range,
+            'neoforge_version'       : project.neoforge_version,
+            'neoforge_version_range' : project.neoforge_version_range,
+            'mod_id'                 : project.mod_id,
+            'mod_name'               : project.mod_name,
+            'mod_version'            : project.mod_version,
+            'mod_authors'            : project.mod_authors,
+            'mod_description'        : project.mod_description,
+            'mod_license'            : project.mod_license,
+            'geckolib_version'       : project.geckolib_version
+    ]
+    filesMatching(['META-INF/neoforge.mods.toml']) {
+        expand expandProps
+    }
+}
+
+jar {
+    archiveBaseName = 'hd2enemies'
+    archiveVersion = project.version
+}
+
+// ---------------------------------------------------------------------------
+// Mixin: GeckoGsonMixin patches GeckoLib's Gson builder to register the
+// PolyMesh / PolysUnion deserializers that 4.9.2 forgets.
+// ---------------------------------------------------------------------------
+neoForge {
+    interfaceInjectionData = files()
+}

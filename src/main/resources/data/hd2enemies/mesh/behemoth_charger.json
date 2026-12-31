@@ -1,0 +1,311 @@
+{
+  "geometry": "geometry.myhd2.terminid_behemoth_charger",
+  "visible": {
+    "head": {
+      "bones": [
+        "headplate1__intact",
+        "upper_jaw1__intact",
+        "lower_jaw1__intact",
+        "pincer_r",
+        "pincer_l__intact",
+        "head2__intact",
+        "head1__intact",
+        "neck1__intact",
+        "neck1__gib"
+      ]
+    },
+    "torso_armor": {
+      "bones": [
+        "shield1__intact",
+        "shield1_l_shell",
+        "shield1_r_shell",
+        "shield1_r_shell_rim",
+        "shield1__gib",
+        "shield2__intact",
+        "shield2_l_shell",
+        "shield2_r_shell",
+        "shield2_l_shell_rim",
+        "shield2_r_shell_rim",
+        "shield2__gib"
+      ]
+    },
+    "core": {
+      "bones": [
+        "shield1__breach_l",
+        "shield1__shatter_l",
+        "shield1__breach_r",
+        "shield1__shatter_r",
+        "butt_flab2__gib",
+        "butt_flab3__gib",
+        "butt_flab1__gib",
+        "shield4__breach_l",
+        "shield4__shatter_l",
+        "shield4__breach_r",
+        "shield4__shatter_r",
+        "back_leg_1_l__gib",
+        "middle_leg_1_l__gib",
+        "middle_leg_1_r__gib",
+        "back_leg_1_r__gib",
+        "front_leg_1_r__gib",
+        "front_leg_1_l__gib"
+      ]
+    },
+    "rear_armor": {
+      "bones": [
+        "shield3__intact",
+        "shield3_l_shell",
+        "shield3_r_shell",
+        "shield3_l_shell_rim",
+        "shield3_r_shell_rim",
+        "shield3__gib",
+        "shield5__intact",
+        "shield5_l_shell",
+        "shield5_r_shell",
+        "shield5__gib",
+        "shield6__intact",
+        "shield6_l_shell",
+        "shield6_r_shell",
+        "shield6_l_shell_rim",
+        "shield6_r_shell_rim",
+        "shield6__gib",
+        "shield4__intact",
+        "shield4_l_shell",
+        "shield4_r_shell",
+        "shield4__gib"
+      ]
+    },
+    "butt": {
+      "bones": [
+        "butt_flab2__intact",
+        "butt_flab3__intact",
+        "butt_flab1__intact"
+      ]
+    },
+    "underside": {
+      "bones": [
+        "spine4__intact",
+        "spine3__intact"
+      ]
+    },
+    "body": {
+      "bones": [
+        "spine2__intact",
+        "spine1__intact",
+        "boss__intact"
+      ]
+    },
+    "leg_bl": {
+      "bones": [
+        "back_leg_3_l__intact",
+        "back_leg_2_l__intact",
+        "back_leg_1_l__intact"
+      ]
+    },
+    "leg_bl_flesh": {
+      "bones": [
+        "back_leg_3_l__dmg",
+        "back_leg_2_l__dmg",
+        "back_leg_1_l__dmg"
+      ]
+    },
+    "leg_ml": {
+      "bones": [
+        "middle_leg_3_l__intact",
+        "middle_leg_2_l__intact",
+        "middle_leg_1_l__intact"
+      ]
+    },
+    "leg_ml_flesh": {
+      "bones": [
+        "middle_leg_3_l__dmg",
+        "middle_leg_2_l__dmg",
+        "middle_leg_1_l__dmg"
+      ]
+    },
+    "leg_mr": {
+      "bones": [
+        "middle_leg_3_r__intact",
+        "middle_leg_2_r__intact",
+        "middle_leg_1_r__intact"
+      ]
+    },
+    "leg_mr_flesh": {
+      "bones": [
+        "middle_leg_3_r__dmg",
+        "middle_leg_2_r__dmg",
+        "middle_leg_1_r__dmg"
+      ]
+    },
+    "leg_br": {
+      "bones": [
+        "back_leg_3_r__intact",
+        "back_leg_2_r__intact",
+        "back_leg_1_r__intact"
+      ]
+    },
+    "leg_br_flesh": {
+      "bones": [
+        "back_leg_3_r__dmg",
+        "back_leg_2_r__dmg",
+        "back_leg_1_r__dmg"
+      ]
+    },
+    "claw_r": {
+      "bones": [
+        "front_leg_r_claw"
+      ]
+    },
+    "leg_fr": {
+      "bones": [
+        "front_leg_3_r__intact",
+        "front_leg_2_r__intact",
+        "front_leg_1_r__intact"
+      ]
+    },
+    "leg_fr_flesh": {
+      "bones": [
+        "front_leg_3_r__dmg",
+        "front_leg_2_r__dmg",
+        "front_leg_1_r__dmg"
+      ]
+    },
+    "claw_l": {
+      "bones": [
+        "front_leg_l_claw"
+      ]
+    },
+    "leg_fl": {
+      "bones": [
+        "front_leg_3_l__intact",
+        "front_leg_2_l__intact",
+        "front_leg_1_l__intact"
+      ]
+    },
+    "leg_fl_flesh": {
+      "bones": [
+        "front_leg_3_l__dmg",
+        "front_leg_2_l__dmg",
+        "front_leg_1_l__dmg"
+      ]
+    }
+  },
+  "folded": {
+    "head": {
+      "bones": [
+        "headplate1",
+        "upper_jaw1",
+        "lower_jaw1",
+        "pincer_r",
+        "pincer_l",
+        "head2",
+        "head1",
+        "neck1"
+      ]
+    },
+    "torso_armor": {
+      "bones": [
+        "shield1",
+        "shield1_l_shell",
+        "shield1_r_shell",
+        "shield1_r_shell_rim",
+        "shield2",
+        "shield2_l_shell",
+        "shield2_r_shell",
+        "shield2_l_shell_rim",
+        "shield2_r_shell_rim"
+      ]
+    },
+    "rear_armor": {
+      "bones": [
+        "shield3",
+        "shield3_l_shell",
+        "shield3_r_shell",
+        "shield3_l_shell_rim",
+        "shield3_r_shell_rim",
+        "shield5",
+        "shield5_l_shell",
+        "shield5_r_shell",
+        "shield6",
+        "shield6_l_shell",
+        "shield6_r_shell",
+        "shield6_l_shell_rim",
+        "shield6_r_shell_rim",
+        "shield4",
+        "shield4_l_shell",
+        "shield4_r_shell"
+      ]
+    },
+    "butt": {
+      "bones": [
+        "butt_flab2",
+        "butt_flab3",
+        "butt_flab1"
+      ]
+    },
+    "underside": {
+      "bones": [
+        "spine4",
+        "spine3"
+      ]
+    },
+    "body": {
+      "bones": [
+        "spine2",
+        "spine1",
+        "boss"
+      ]
+    },
+    "leg_bl": {
+      "bones": [
+        "back_leg_3_l",
+        "back_leg_2_l",
+        "back_leg_1_l"
+      ]
+    },
+    "leg_ml": {
+      "bones": [
+        "middle_leg_3_l",
+        "middle_leg_2_l",
+        "middle_leg_1_l"
+      ]
+    },
+    "leg_mr": {
+      "bones": [
+        "middle_leg_3_r",
+        "middle_leg_2_r",
+        "middle_leg_1_r"
+      ]
+    },
+    "leg_br": {
+      "bones": [
+        "back_leg_3_r",
+        "back_leg_2_r",
+        "back_leg_1_r"
+      ]
+    },
+    "claw_r": {
+      "bones": [
+        "front_leg_r_claw"
+      ]
+    },
+    "leg_fr": {
+      "bones": [
+        "front_leg_3_r",
+        "front_leg_2_r",
+        "front_leg_1_r"
+      ]
+    },
+    "claw_l": {
+      "bones": [
+        "front_leg_l_claw"
+      ]
+    },
+    "leg_fl": {
+      "bones": [
+        "front_leg_3_l",
+        "front_leg_2_l",
+        "front_leg_1_l"
+      ]
+    }
+  }
+}

@@ -1,0 +1,557 @@
+{
+  "species": "bile_titan",
+  "parts": {
+    "head": {
+      "label": "头部脱落",
+      "hideBones": [
+        "head__intact",
+        "jaw",
+        "jaw_upper__intact",
+        "head_entrails1_1",
+        "spine_upper_1__intact"
+      ],
+      "showBones": [
+        "head__dmg"
+      ],
+      "requires": []
+    },
+    "core": {
+      "label": "躯干重创",
+      "hideBones": [
+        "boss__intact",
+        "spine_upper_1__intact",
+        "spine_lower_1__intact",
+        "spine_lower_2__intact",
+        "backplate2__breach_l",
+        "backplate2__shatter_l",
+        "backplate2__breach_r",
+        "backplate2__shatter_r",
+        "backplate1",
+        "backplate2",
+        "backplate3",
+        "backplate4",
+        "backplate5",
+        "backplate6",
+        "caudal_scute__intact"
+      ],
+      "showBones": [
+        "boss__gib",
+        "spine_upper_1__dmg",
+        "spine_lower_1__gib",
+        "spine_lower_2__gib"
+      ],
+      "requires": [
+        "torso_armor_l",
+        "torso_armor_r"
+      ]
+    },
+    "butt": {
+      "label": "尾端脱落",
+      "hideBones": [
+        "spine_lower_4"
+      ],
+      "showBones": [],
+      "requires": []
+    },
+    "underside": {
+      "label": "腹下破损",
+      "hideBones": [
+        "spine_lower_3",
+        "spine_lower_4"
+      ],
+      "showBones": [],
+      "requires": []
+    },
+    "sac_upper": {
+      "label": "前上酸囊破裂",
+      "hideBones": [
+        "upper_butt_entrails1_1",
+        "upper_butt_entrails1_2_ncl1_1",
+        "lower_butt_entrails1_1"
+      ],
+      "showBones": [
+        "spine_lower_2__rupture"
+      ],
+      "requires": []
+    },
+    "claw_l": {
+      "label": "左钩爪脱落",
+      "hideBones": [
+        "l_arm1__intact",
+        "l_arm2",
+        "l_arm3"
+      ],
+      "showBones": [
+        "l_arm1__stump"
+      ],
+      "requires": []
+    },
+    "leg_fl_1": {
+      "label": "左前腿根 · 破甲",
+      "hideBones": [
+        "l_front_leg1__intact"
+      ],
+      "showBones": [
+        "l_front_leg1__gib"
+      ],
+      "requires": []
+    },
+    "leg_fl_1_flesh": {
+      "label": "左前腿根 · 断肢",
+      "hideBones": [
+        "l_front_leg1__gib",
+        "l_front_leg2__gib",
+        "l_front_leg3__gib",
+        "l_front_leg2__intact",
+        "l_front_leg3__intact",
+        "l_front_leg2__stump",
+        "l_front_leg3__stump"
+      ],
+      "showBones": [
+        "l_front_leg1__stump"
+      ],
+      "requires": [
+        "leg_fl_1"
+      ]
+    },
+    "leg_fl_2": {
+      "label": "左前腿中段 · 破甲",
+      "hideBones": [
+        "l_front_leg2__intact"
+      ],
+      "showBones": [
+        "l_front_leg2__gib"
+      ],
+      "requires": []
+    },
+    "leg_fl_2_flesh": {
+      "label": "左前腿中段 · 断肢",
+      "hideBones": [
+        "l_front_leg2__gib",
+        "l_front_leg3__gib",
+        "l_front_leg3__intact",
+        "l_front_leg3__stump"
+      ],
+      "showBones": [
+        "l_front_leg2__stump"
+      ],
+      "requires": [
+        "leg_fl_2"
+      ]
+    },
+    "leg_fl_3": {
+      "label": "左前腿下段 · 破甲",
+      "hideBones": [
+        "l_front_leg3__intact"
+      ],
+      "showBones": [
+        "l_front_leg3__gib"
+      ],
+      "requires": []
+    },
+    "leg_fl_3_flesh": {
+      "label": "左前腿下段 · 断肢",
+      "hideBones": [
+        "l_front_leg3__gib"
+      ],
+      "showBones": [
+        "l_front_leg3__stump"
+      ],
+      "requires": [
+        "leg_fl_3"
+      ]
+    },
+    "leg_bl_1": {
+      "label": "左后腿根 · 破甲",
+      "hideBones": [
+        "l_back_leg1__intact"
+      ],
+      "showBones": [
+        "l_back_leg1__gib"
+      ],
+      "requires": []
+    },
+    "leg_bl_1_flesh": {
+      "label": "左后腿根 · 断肢",
+      "hideBones": [
+        "l_back_leg1__gib",
+        "l_back_leg2__gib",
+        "l_back_leg3__gib",
+        "l_back_leg2__intact",
+        "l_back_leg3__intact",
+        "l_back_leg2__stump",
+        "l_back_leg3__stump"
+      ],
+      "showBones": [
+        "l_back_leg1__stump"
+      ],
+      "requires": [
+        "leg_bl_1"
+      ]
+    },
+    "leg_bl_2": {
+      "label": "左后腿中段 · 破甲",
+      "hideBones": [
+        "l_back_leg2__intact"
+      ],
+      "showBones": [
+        "l_back_leg2__gib"
+      ],
+      "requires": []
+    },
+    "leg_bl_2_flesh": {
+      "label": "左后腿中段 · 断肢",
+      "hideBones": [
+        "l_back_leg2__gib",
+        "l_back_leg3__gib",
+        "l_back_leg3__intact",
+        "l_back_leg3__stump"
+      ],
+      "showBones": [
+        "l_back_leg2__stump"
+      ],
+      "requires": [
+        "leg_bl_2"
+      ]
+    },
+    "leg_bl_3": {
+      "label": "左后腿下段 · 破甲",
+      "hideBones": [
+        "l_back_leg3__intact"
+      ],
+      "showBones": [
+        "l_back_leg3__gib"
+      ],
+      "requires": []
+    },
+    "leg_bl_3_flesh": {
+      "label": "左后腿下段 · 断肢",
+      "hideBones": [
+        "l_back_leg3__gib"
+      ],
+      "showBones": [
+        "l_back_leg3__stump"
+      ],
+      "requires": [
+        "leg_bl_3"
+      ]
+    },
+    "claw_r": {
+      "label": "右钩爪脱落",
+      "hideBones": [
+        "r_arm1__intact",
+        "r_arm2",
+        "r_arm3"
+      ],
+      "showBones": [
+        "r_arm1__stump"
+      ],
+      "requires": []
+    },
+    "leg_fr_1": {
+      "label": "右前腿根 · 破甲",
+      "hideBones": [
+        "r_front_leg1__intact"
+      ],
+      "showBones": [
+        "r_front_leg1__gib"
+      ],
+      "requires": []
+    },
+    "leg_fr_1_flesh": {
+      "label": "右前腿根 · 断肢",
+      "hideBones": [
+        "r_front_leg1__gib",
+        "r_front_leg2__gib",
+        "r_front_leg3__gib",
+        "r_front_leg2__intact",
+        "r_front_leg3__intact",
+        "r_front_leg2__stump",
+        "r_front_leg3__stump"
+      ],
+      "showBones": [
+        "r_front_leg1__stump"
+      ],
+      "requires": [
+        "leg_fr_1"
+      ]
+    },
+    "leg_fr_2": {
+      "label": "右前腿中段 · 破甲",
+      "hideBones": [
+        "r_front_leg2__intact"
+      ],
+      "showBones": [
+        "r_front_leg2__gib"
+      ],
+      "requires": []
+    },
+    "leg_fr_2_flesh": {
+      "label": "右前腿中段 · 断肢",
+      "hideBones": [
+        "r_front_leg2__gib",
+        "r_front_leg3__gib",
+        "r_front_leg3__intact",
+        "r_front_leg3__stump"
+      ],
+      "showBones": [
+        "r_front_leg2__stump"
+      ],
+      "requires": [
+        "leg_fr_2"
+      ]
+    },
+    "leg_fr_3": {
+      "label": "右前腿下段 · 破甲",
+      "hideBones": [
+        "r_front_leg3__intact"
+      ],
+      "showBones": [
+        "r_front_leg3__gib"
+      ],
+      "requires": []
+    },
+    "leg_fr_3_flesh": {
+      "label": "右前腿下段 · 断肢",
+      "hideBones": [
+        "r_front_leg3__gib"
+      ],
+      "showBones": [
+        "r_front_leg3__stump"
+      ],
+      "requires": [
+        "leg_fr_3"
+      ]
+    },
+    "leg_br_1": {
+      "label": "右后腿根 · 破甲",
+      "hideBones": [
+        "r_back_leg1__intact"
+      ],
+      "showBones": [
+        "r_back_leg1__gib"
+      ],
+      "requires": []
+    },
+    "leg_br_1_flesh": {
+      "label": "右后腿根 · 断肢",
+      "hideBones": [
+        "r_back_leg1__gib",
+        "r_back_leg2__gib",
+        "r_back_leg3__gib",
+        "r_back_leg2__intact",
+        "r_back_leg3__intact",
+        "r_back_leg2__stump",
+        "r_back_leg3__stump"
+      ],
+      "showBones": [
+        "r_back_leg1__stump"
+      ],
+      "requires": [
+        "leg_br_1"
+      ]
+    },
+    "leg_br_2": {
+      "label": "右后腿中段 · 破甲",
+      "hideBones": [
+        "r_back_leg2__intact"
+      ],
+      "showBones": [
+        "r_back_leg2__gib"
+      ],
+      "requires": []
+    },
+    "leg_br_2_flesh": {
+      "label": "右后腿中段 · 断肢",
+      "hideBones": [
+        "r_back_leg2__gib",
+        "r_back_leg3__gib",
+        "r_back_leg3__intact",
+        "r_back_leg3__stump"
+      ],
+      "showBones": [
+        "r_back_leg2__stump"
+      ],
+      "requires": [
+        "leg_br_2"
+      ]
+    },
+    "leg_br_3": {
+      "label": "右后腿下段 · 破甲",
+      "hideBones": [
+        "r_back_leg3__intact"
+      ],
+      "showBones": [
+        "r_back_leg3__gib"
+      ],
+      "requires": []
+    },
+    "leg_br_3_flesh": {
+      "label": "右后腿下段 · 断肢",
+      "hideBones": [
+        "r_back_leg3__gib"
+      ],
+      "showBones": [
+        "r_back_leg3__stump"
+      ],
+      "requires": [
+        "leg_br_3"
+      ]
+    },
+    "torso_armor_l": {
+      "label": "左背甲 · 小破",
+      "hideBones": [
+        "backplate1_l_shell",
+        "backplate2_l_shell",
+        "backplate3_l_shell"
+      ],
+      "showBones": [
+        "backplate2__breach_l"
+      ],
+      "requires": [],
+      "source": "torso_armor",
+      "tier": "small",
+      "side": "l",
+      "zone": "左背甲"
+    },
+    "torso_armor_l_heavy": {
+      "label": "左背甲 · 重破",
+      "hideBones": [
+        "backplate1_l_shell_rim",
+        "backplate3_l_shell_rim",
+        "backplate2__breach_l",
+        "backplate1_ridge__intact",
+        "backplate1__kept_l",
+        "backplate2_ridge__intact",
+        "backplate2__kept_l",
+        "backplate3_ridge__intact",
+        "backplate3__kept_l",
+        "thorax_ribs_l__intact"
+      ],
+      "showBones": [
+        "backplate2__shatter_l",
+        "backplate1__kept_r",
+        "backplate2__kept_r",
+        "backplate3__kept_r"
+      ],
+      "requires": [
+        "torso_armor_l"
+      ],
+      "source": "torso_armor",
+      "tier": "heavy",
+      "side": "l",
+      "zone": "左背甲"
+    },
+    "torso_armor_r": {
+      "label": "右背甲 · 小破",
+      "hideBones": [
+        "backplate1_r_shell",
+        "backplate2_r_shell",
+        "backplate3_r_shell"
+      ],
+      "showBones": [
+        "backplate2__breach_r"
+      ],
+      "requires": [],
+      "source": "torso_armor",
+      "tier": "small",
+      "side": "r",
+      "zone": "右背甲"
+    },
+    "torso_armor_r_heavy": {
+      "label": "右背甲 · 重破",
+      "hideBones": [
+        "backplate1_r_shell_rim",
+        "backplate3_r_shell_rim",
+        "backplate4_r_shell_rim",
+        "backplate2__breach_r",
+        "backplate1_ridge__intact",
+        "backplate1__kept_r",
+        "backplate2_ridge__intact",
+        "backplate2__kept_r",
+        "backplate3_ridge__intact",
+        "backplate3__kept_r",
+        "thorax_ribs_r__intact"
+      ],
+      "showBones": [
+        "backplate2__shatter_r",
+        "backplate1__kept_l",
+        "backplate2__kept_l",
+        "backplate3__kept_l"
+      ],
+      "requires": [
+        "torso_armor_r"
+      ],
+      "source": "torso_armor",
+      "tier": "heavy",
+      "side": "r",
+      "zone": "右背甲"
+    },
+    "sac_lower": {
+      "label": "后下酸囊破裂",
+      "hideBones": [
+        "posterior_sac",
+        "upper_butt_entrails1_3",
+        "upper_butt_entrails1_2"
+      ],
+      "showBones": [
+        "spine_lower_2__rupture_lower"
+      ],
+      "requires": []
+    }
+  },
+  "added": [
+    "spine_lower_2__rupture",
+    "l_arm1__stump",
+    "l_front_leg1__stump",
+    "l_front_leg2__stump",
+    "l_front_leg3__stump",
+    "l_back_leg1__stump",
+    "l_back_leg2__stump",
+    "l_back_leg3__stump",
+    "r_arm1__stump",
+    "r_front_leg1__stump",
+    "r_front_leg2__stump",
+    "r_front_leg3__stump",
+    "r_back_leg1__stump",
+    "r_back_leg2__stump",
+    "r_back_leg3__stump",
+    "backplate1_l_shell",
+    "backplate1_r_shell",
+    "backplate2_l_shell",
+    "backplate2_r_shell",
+    "backplate3_l_shell",
+    "backplate3_r_shell",
+    "backplate4_l_shell",
+    "backplate4_r_shell",
+    "backplate5_l_shell",
+    "backplate5_r_shell",
+    "backplate6_l_shell",
+    "backplate6_r_shell",
+    "backplate1_l_shell_rim",
+    "backplate3_l_shell_rim",
+    "backplate2__breach_l",
+    "backplate2__shatter_l",
+    "backplate1_r_shell_rim",
+    "backplate3_r_shell_rim",
+    "backplate4_r_shell_rim",
+    "backplate2__breach_r",
+    "backplate2__shatter_r",
+    "l_arm1__intact",
+    "r_arm1__intact",
+    "posterior_sac",
+    "spine_lower_2__rupture_lower",
+    "caudal_scute__intact",
+    "backplate1_ridge__intact",
+    "backplate1__kept_l",
+    "backplate1__kept_r",
+    "backplate2_ridge__intact",
+    "backplate2__kept_l",
+    "backplate2__kept_r",
+    "backplate3_ridge__intact",
+    "backplate3__kept_l",
+    "backplate3__kept_r",
+    "thorax_ribs_l__intact",
+    "thorax_ribs_r__intact"
+  ]
+}

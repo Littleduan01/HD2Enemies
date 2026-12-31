@@ -1,0 +1,135 @@
+{
+  "geometry": "geometry.myhd2.terminid_scavenger",
+  "visible": {
+    "body": {
+      "bones": [
+        "boss",
+        "hip",
+        "sack_01",
+        "sack_02",
+        "sack_04",
+        "r_tail_extension_1",
+        "butt",
+        "l_tail_extension_1",
+        "sack_03"
+      ]
+    },
+    "head": {
+      "bones": [
+        "head",
+        "lower_jaw",
+        "upper_jaw"
+      ]
+    },
+    "claw_right": {
+      "bones": [
+        "r_shoulder",
+        "r_elbow",
+        "r_wrist",
+        "r_thumb"
+      ]
+    },
+    "claw_left": {
+      "bones": [
+        "l_shoulder",
+        "l_elbow",
+        "l_wrist",
+        "l_thumb"
+      ]
+    },
+    "leg_fr": {
+      "bones": [
+        "r_foreleg_shoulder",
+        "r_foreleg_elbow",
+        "r_foreleg_wrist"
+      ]
+    },
+    "leg_fl": {
+      "bones": [
+        "l_foreleg_shoulder",
+        "l_foreleg_elbow",
+        "l_foreleg_wrist"
+      ]
+    },
+    "leg_rr": {
+      "bones": [
+        "r_hindleg_shoulder",
+        "r_hindleg_eblow",
+        "r_hindleg_wrist"
+      ]
+    },
+    "leg_rl": {
+      "bones": [
+        "l_hindleg_shoulder",
+        "l_hindleg_eblow",
+        "l_hindleg_wrist"
+      ]
+    }
+  },
+  "folded": {
+    "body": {
+      "bones": [
+        "boss",
+        "hip",
+        "sack_01",
+        "sack_02",
+        "sack_04",
+        "r_tail_extension_1",
+        "butt",
+        "l_tail_extension_1",
+        "sack_03"
+      ]
+    },
+    "head": {
+      "bones": [
+        "head",
+        "lower_jaw",
+        "upper_jaw"
+      ]
+    },
+    "claw_right": {
+      "bones": [
+        "r_shoulder",
+        "r_elbow",
+        "r_wrist",
+        "r_thumb"
+      ]
+    },
+    "claw_left": {
+      "bones": [
+        "l_shoulder",
+        "l_elbow",
+        "l_wrist",
+        "l_thumb"
+      ]
+    },
+    "leg_fr": {
+      "bones": [
+        "r_foreleg_shoulder",
+        "r_foreleg_elbow",
+        "r_foreleg_wrist"
+      ]
+    },
+    "leg_fl": {
+      "bones": [
+        "l_foreleg_shoulder",
+        "l_foreleg_elbow",
+        "l_foreleg_wrist"
+      ]
+    },
+    "leg_rr": {
+      "bones": [
+        "r_hindleg_shoulder",
+        "r_hindleg_eblow",
+        "r_hindleg_wrist"
+      ]
+    },
+    "leg_rl": {
+      "bones": [
+        "l_hindleg_shoulder",
+        "l_hindleg_eblow",
+        "l_hindleg_wrist"
+      ]
+    }
+  }
+}

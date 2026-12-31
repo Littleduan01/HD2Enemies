@@ -1,0 +1,862 @@
+{
+  "speciesId": "hd2enemies:behemoth_charger",
+  "displayName": "Behemoth Charger",
+  "spawnCost": 12,
+  "compositionWeight": 0.12,
+  "minDifficulty": 5,
+  "maxDifficulty": -1,
+  "minPerGroup": 0,
+  "maxPerGroup": 2,
+  "role": "HEAVY",
+  "tags": [
+    "organic",
+    "armored",
+    "heavy"
+  ],
+  "_comment": "巨兽级强袭虫 - H. ---- VALUES ARE HD2 1:1 from the reference chart the user supplied (2026-09-23), which is more specific than the wiki page fetched earlier. Chart: 主体血量 3000 重甲; 头部 1600/AV4/100%/爆抗25%/传导70%/致命; 前腿甲 1000/AV4/80%/25%/60%/否; 腿肉 800/AV2/70%/25%/50%/是; 尾部 950/AV0/100%/25%/50%/是; 背甲 1000/AV4/100%/25%/100%/否; 核心 1000/AV1/30%/爆抗100%/传导300%/是; 主体 3000/AV4/100%/25%. ---- ARMOUR vs FLESH IS MODELLED WITH armorPenaltyFrom, not with two overlapping volumes. The chart is explicit that the plates must come off before the flesh is reachable (核心 only shows once 背甲 opens), and TerminidHitResolver.shieldWithIntactArmor already implements exactly that: while the protector is intact the hit is REDIRECTED to it, and once it is broken the protected part becomes reachable with its own, much lighter AV. So 核心/腿肉 carry AV1/AV2 and the plates carry AV4. ---- staggerThreshold is 380 = HD2 stagger force 38 x 10. Do not change it alone. ---- NOT MODELLED, from the chart: (a) the 1000-point 流血条 (bleed bar) - in HD2 destroying a leg or the tail puts the creature in a bleeding state that loses 100 HP/s instead of dying outright; (b) 爆抗 (explosion resistance, 25% normally and 100% on the core) - the damage pipeline has no explosion-resistance concept at all; (c) the tail's 击倒 (knockdown) on destruction; (d) 主体 AV4 - main-pool armour is not a field we have. ---- reinforcementCallerWeight is 0 per 0005H section 124: a heavy armoured unit should not squat and call a bug breach.",
+  "hitTransform": {
+    "mirrorX": 1.0,
+    "mirrorZ": 1.0,
+    "yawOffsetDeg": 0.0,
+    "scale": 1.5
+  },
+  "global": {
+    "maxHealth": 3000,
+    "staggerThreshold": 380,
+    "gibOverkillFactor": 0.0,
+    "reinforcementCallerWeight": 0.0,
+    "movementPenalty": [
+      {
+        "brokenAtLeast": 1,
+        "multiplier": 0.9
+      },
+      {
+        "brokenAtLeast": 2,
+        "multiplier": 0.75
+      },
+      {
+        "brokenAtLeast": 4,
+        "multiplier": 0.5
+      }
+    ],
+    "charge": {
+      "minDistance": 5.0,
+      "maxDistance": 28.0,
+      "prepareTicks": 25,
+      "maxChargeTicks": 60,
+      "recoveryTicks": 30,
+      "cooldownTicks": 120,
+      "speedMultiplier": 3.2,
+      "maxYawChangePerTick": 1.2,
+      "_comment": "0005H section 46-49. EVERY NUMBER HERE IS **POC** - the reference chart gives HP/AV/durability but no charge numbers, and HD2 ships no readable charge-distance or charge-speed value. These are shaped to be dodgeable rather than calibrated. maxYawChangePerTick 1.2 deg/tick is the number that decides whether a charge can be sidestepped at all: over about 2 deg/tick it tracks a strafing player and the telegraph stops meaning anything. prepareTicks 25 (1.25 s) is the player window. speedMultiplier 3.2 x MOVEMENT_SPEED. Charging is disabled entirely if any of maxDistance / maxChargeTicks / speedMultiplier is missing or degenerate - see TerminidSettings.ChargeTuning."
+    },
+    "multipart": true,
+    "bleedPool": 1000,
+    "bleedPerSecond": 100,
+    "overkillCap": true,
+    "_comment": " local reference. body and exposed core relay damage to main HP without a separate break."
+  },
+  "parts": {
+    "head": {
+      "index": 0,
+      "bones": [
+        "neck1",
+        "head1",
+        "head2",
+        "headplate1",
+        "upper_jaw1",
+        "lower_jaw1",
+        "pincer_l",
+        "pincer_r"
+      ],
+      "armor": 4,
+      "partHp": 1600,
+      "durability": 1,
+      "toMain": 0.7,
+      "onDestroyed": "KILL_ENTITY",
+      "tags": [
+        "limb",
+        "weak_point"
+      ],
+      "brokenVisual": {
+        "hideBones": [
+          "neck1__intact",
+          "head1__intact",
+          "head2__intact",
+          "headplate1__intact",
+          "upper_jaw1__intact",
+          "lower_jaw1__intact",
+          "pincer_l__intact"
+        ],
+        "showBones": [
+          "neck1__gib",
+          "head1__gib",
+          "head2__gib",
+          "headplate1__gib",
+          "upper_jaw1__gib",
+          "lower_jaw1__gib",
+          "pincer_l__gib"
+        ]
+      },
+      "explosionResistance": 0.25,
+      "damageMultiplier": 1.0
+    },
+    "core": {
+      "index": 1,
+      "bones": [
+        "boss",
+        "spine1",
+        "spine2"
+      ],
+      "armor": 1,
+      "partHp": 0,
+      "durability": 0.3,
+      "toMain": 3,
+      "onDestroyed": "NONE",
+      "tags": [
+        "weak_point",
+        "soft_target",
+        "core",
+        "main_relay",
+        "exposed_core",
+        "fixed_av"
+      ],
+      "armorPenaltyFrom": "torso_armor",
+      "explosionResistance": 1,
+      "damageMultiplier": 1.0
+    },
+    "torso_armor": {
+      "index": 2,
+      "bones": [
+        "shield1",
+        "shield2"
+      ],
+      "armor": 4,
+      "partHp": 1000,
+      "durability": 1,
+      "toMain": 1,
+      "onDestroyed": "NONE",
+      "tags": [
+        "armor",
+        "front"
+      ],
+      "brokenVisual": {
+        "hideBones": [
+          "shield1__intact",
+          "shield2__intact"
+        ]
+      },
+      "explosionResistance": 0.25,
+      "damageMultiplier": 1.0
+    },
+    "rear_armor": {
+      "index": 3,
+      "bones": [
+        "shield3",
+        "shield4",
+        "shield5",
+        "shield6"
+      ],
+      "armor": 4,
+      "partHp": 1000,
+      "durability": 1,
+      "toMain": 1,
+      "onDestroyed": "NONE",
+      "tags": [
+        "armor",
+        "rear"
+      ],
+      "brokenVisual": {
+        "hideBones": [
+          "shield3__intact",
+          "shield4__intact",
+          "shield5__intact",
+          "shield6__intact"
+        ]
+      },
+      "explosionResistance": 0.25,
+      "damageMultiplier": 1.0
+    },
+    "underside": {
+      "index": 4,
+      "bones": [
+        "spine3",
+        "spine4"
+      ],
+      "armor": 1,
+      "partHp": 0,
+      "durability": 0.3,
+      "toMain": 3,
+      "onDestroyed": "NONE",
+      "tags": [
+        "weak_point",
+        "soft_target",
+        "belly",
+        "main_relay",
+        "fixed_av"
+      ],
+      "armorPenaltyFrom": "rear_armor",
+      "explosionResistance": 1,
+      "damageMultiplier": 1.0
+    },
+    "butt": {
+      "index": 5,
+      "bones": [
+        "butt_flab1",
+        "butt_flab2",
+        "butt_flab3"
+      ],
+      "armor": 0,
+      "partHp": 950,
+      "durability": 1,
+      "toMain": 0.5,
+      "onDestroyed": "BLEED",
+      "tags": [
+        "weak_point",
+        "soft_target",
+        "rear",
+        "bleed_after_transfer"
+      ],
+      "brokenVisual": {
+        "hideBones": [
+          "butt_flab1__intact",
+          "butt_flab2__intact",
+          "butt_flab3__intact"
+        ],
+        "showBones": [
+          "butt_flab1__gib",
+          "butt_flab2__gib",
+          "butt_flab3__gib"
+        ]
+      },
+      "explosionResistance": 0.25,
+      "damageMultiplier": 1.0
+    },
+    "claw_l": {
+      "index": 6,
+      "bones": [
+        "front_leg_l_claw"
+      ],
+      "armor": 4,
+      "partHp": 500,
+      "durability": 0.7,
+      "toMain": 0.7,
+      "onDestroyed": "DISABLE_ATTACK_LEFT",
+      "tags": [
+        "limb",
+        "attack_limb",
+        "side_left"
+      ],
+      "explosionResistance": 0.25
+    },
+    "claw_r": {
+      "index": 7,
+      "bones": [
+        "front_leg_r_claw"
+      ],
+      "armor": 4,
+      "partHp": 500,
+      "durability": 0.7,
+      "toMain": 0.7,
+      "onDestroyed": "DISABLE_ATTACK_RIGHT",
+      "tags": [
+        "limb",
+        "attack_limb",
+        "side_right"
+      ],
+      "explosionResistance": 0.25
+    },
+    "leg_fl": {
+      "index": 8,
+      "bones": [
+        "front_leg_1_l",
+        "front_leg_2_l",
+        "front_leg_3_l"
+      ],
+      "armor": 4,
+      "partHp": 1000,
+      "durability": 0.8,
+      "toMain": 0.6,
+      "onDestroyed": "SLOW_MOVEMENT",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "front_leg"
+      ],
+      "explosionResistance": 0.25,
+      "damageMultiplier": 1.0
+    },
+    "leg_fr": {
+      "index": 9,
+      "bones": [
+        "front_leg_1_r",
+        "front_leg_2_r",
+        "front_leg_3_r"
+      ],
+      "armor": 4,
+      "partHp": 1000,
+      "durability": 0.8,
+      "toMain": 0.6,
+      "onDestroyed": "SLOW_MOVEMENT",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "front_leg"
+      ],
+      "explosionResistance": 0.25,
+      "damageMultiplier": 1.0
+    },
+    "leg_ml": {
+      "index": 10,
+      "bones": [
+        "middle_leg_1_l",
+        "middle_leg_2_l",
+        "middle_leg_3_l",
+        "middle_leg_3_l_gore1"
+      ],
+      "armor": 4,
+      "partHp": 1000,
+      "durability": 0.8,
+      "toMain": 0.6,
+      "onDestroyed": "SLOW_MOVEMENT",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "middle_leg"
+      ],
+      "brokenVisual": {
+        "hideBones": [
+          "middle_leg_1_l__intact",
+          "middle_leg_2_l__intact",
+          "middle_leg_3_l__intact"
+        ],
+        "showBones": [
+          "middle_leg_1_l__dmg",
+          "middle_leg_2_l__dmg",
+          "middle_leg_3_l__dmg"
+        ]
+      },
+      "explosionResistance": 0.25,
+      "damageMultiplier": 1.0
+    },
+    "leg_mr": {
+      "index": 11,
+      "bones": [
+        "middle_leg_1_r",
+        "middle_leg_2_r",
+        "middle_leg_3_r",
+        "middle_leg_2_r_gore1"
+      ],
+      "armor": 4,
+      "partHp": 1000,
+      "durability": 0.8,
+      "toMain": 0.6,
+      "onDestroyed": "SLOW_MOVEMENT",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "middle_leg"
+      ],
+      "brokenVisual": {
+        "hideBones": [
+          "middle_leg_1_r__intact",
+          "middle_leg_2_r__intact",
+          "middle_leg_3_r__intact"
+        ],
+        "showBones": [
+          "middle_leg_1_r__dmg",
+          "middle_leg_2_r__dmg",
+          "middle_leg_3_r__dmg"
+        ]
+      },
+      "explosionResistance": 0.25,
+      "damageMultiplier": 1.0
+    },
+    "leg_bl": {
+      "index": 12,
+      "bones": [
+        "back_leg_1_l",
+        "back_leg_2_l",
+        "back_leg_3_l",
+        "back_leg_3_l_gore1"
+      ],
+      "armor": 4,
+      "partHp": 1000,
+      "durability": 0.8,
+      "toMain": 0.6,
+      "onDestroyed": "SLOW_MOVEMENT",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "rear_leg"
+      ],
+      "brokenVisual": {
+        "hideBones": [
+          "back_leg_1_l__intact",
+          "back_leg_2_l__intact",
+          "back_leg_3_l__intact"
+        ],
+        "showBones": [
+          "back_leg_1_l__dmg",
+          "back_leg_2_l__dmg",
+          "back_leg_3_l__dmg"
+        ]
+      },
+      "explosionResistance": 0.25,
+      "damageMultiplier": 1.0
+    },
+    "leg_br": {
+      "index": 13,
+      "bones": [
+        "back_leg_1_r",
+        "back_leg_2_r",
+        "back_leg_3_r",
+        "back_leg_2_r_gore1"
+      ],
+      "armor": 4,
+      "partHp": 1000,
+      "durability": 0.8,
+      "toMain": 0.6,
+      "onDestroyed": "SLOW_MOVEMENT",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "rear_leg"
+      ],
+      "brokenVisual": {
+        "hideBones": [
+          "back_leg_1_r__intact",
+          "back_leg_2_r__intact",
+          "back_leg_3_r__intact"
+        ],
+        "showBones": [
+          "back_leg_1_r__dmg",
+          "back_leg_2_r__dmg",
+          "back_leg_3_r__dmg"
+        ]
+      },
+      "explosionResistance": 0.25,
+      "damageMultiplier": 1.0
+    },
+    "leg_fl_flesh": {
+      "index": 14,
+      "bones": [
+        "front_leg_1_l",
+        "front_leg_2_l",
+        "front_leg_3_l"
+      ],
+      "armor": 2,
+      "partHp": 800,
+      "durability": 0.7,
+      "toMain": 0.5,
+      "onDestroyed": "KILL_ENTITY",
+      "armorPenaltyFrom": "leg_fl",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "soft_target",
+        "leg_flesh",
+        "fixed_av",
+        "behind_leg_plate"
+      ],
+      "explosionResistance": 0.25,
+      "damageMultiplier": 1.0
+    },
+    "leg_fr_flesh": {
+      "index": 15,
+      "bones": [
+        "front_leg_1_r",
+        "front_leg_2_r",
+        "front_leg_3_r"
+      ],
+      "armor": 2,
+      "partHp": 800,
+      "durability": 0.7,
+      "toMain": 0.5,
+      "onDestroyed": "KILL_ENTITY",
+      "armorPenaltyFrom": "leg_fr",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "soft_target",
+        "leg_flesh",
+        "fixed_av",
+        "behind_leg_plate"
+      ],
+      "explosionResistance": 0.25,
+      "damageMultiplier": 1.0
+    },
+    "leg_ml_flesh": {
+      "index": 16,
+      "bones": [
+        "middle_leg_1_l",
+        "middle_leg_2_l",
+        "middle_leg_3_l"
+      ],
+      "armor": 2,
+      "partHp": 800,
+      "durability": 0.7,
+      "toMain": 0.5,
+      "onDestroyed": "KILL_ENTITY",
+      "armorPenaltyFrom": "leg_ml",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "soft_target",
+        "leg_flesh",
+        "fixed_av",
+        "behind_leg_plate"
+      ],
+      "explosionResistance": 0.25,
+      "damageMultiplier": 1.0
+    },
+    "leg_mr_flesh": {
+      "index": 17,
+      "bones": [
+        "middle_leg_1_r",
+        "middle_leg_2_r",
+        "middle_leg_3_r"
+      ],
+      "armor": 2,
+      "partHp": 800,
+      "durability": 0.7,
+      "toMain": 0.5,
+      "onDestroyed": "KILL_ENTITY",
+      "armorPenaltyFrom": "leg_mr",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "soft_target",
+        "leg_flesh",
+        "fixed_av",
+        "behind_leg_plate"
+      ],
+      "explosionResistance": 0.25,
+      "damageMultiplier": 1.0
+    },
+    "leg_bl_flesh": {
+      "index": 18,
+      "bones": [
+        "back_leg_1_l",
+        "back_leg_2_l",
+        "back_leg_3_l"
+      ],
+      "armor": 2,
+      "partHp": 800,
+      "durability": 0.7,
+      "toMain": 0.5,
+      "onDestroyed": "KILL_ENTITY",
+      "armorPenaltyFrom": "leg_bl",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "soft_target",
+        "leg_flesh",
+        "fixed_av",
+        "behind_leg_plate"
+      ],
+      "explosionResistance": 0.25,
+      "damageMultiplier": 1.0
+    },
+    "leg_br_flesh": {
+      "index": 19,
+      "bones": [
+        "back_leg_1_r",
+        "back_leg_2_r",
+        "back_leg_3_r"
+      ],
+      "armor": 2,
+      "partHp": 800,
+      "durability": 0.7,
+      "toMain": 0.5,
+      "onDestroyed": "KILL_ENTITY",
+      "armorPenaltyFrom": "leg_br",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "soft_target",
+        "leg_flesh",
+        "fixed_av",
+        "behind_leg_plate"
+      ],
+      "explosionResistance": 0.25,
+      "damageMultiplier": 1.0
+    },
+    "body": {
+      "index": 20,
+      "bones": [
+        "boss",
+        "spine1",
+        "spine2"
+      ],
+      "tags": [
+        "body",
+        "main_relay"
+      ],
+      "partHp": 0,
+      "armor": 4,
+      "durability": 1,
+      "explosionResistance": 0.25,
+      "toMain": 1,
+      "onDestroyed": "NONE",
+      "damageMultiplier": 1.0
+    }
+  },
+  "hitVolumes": {
+    "head": {
+      "min": [
+        -0.61483,
+        0.83408,
+        -1.69863
+      ],
+      "max": [
+        0.61483,
+        2.31897,
+        0.06175
+      ]
+    },
+    "torso_armor": {
+      "min": [
+        -0.91746,
+        1.16141,
+        -0.63308
+      ],
+      "max": [
+        0.91746,
+        2.49387,
+        0.74128
+      ]
+    },
+    "rear_armor": {
+      "min": [
+        -0.71201,
+        1.12909,
+        0.39465
+      ],
+      "max": [
+        0.71201,
+        2.05532,
+        1.79268
+      ]
+    },
+    "butt": {
+      "min": [
+        -0.54608,
+        0.53664,
+        0.657
+      ],
+      "max": [
+        0.54608,
+        1.5527,
+        1.94675
+      ]
+    },
+    "underside": {
+      "min": [
+        -0.36239,
+        0.95215,
+        1.04513
+      ],
+      "max": [
+        0.36239,
+        1.62867,
+        2.22837
+      ]
+    },
+    "body": {
+      "min": [
+        -0.84469,
+        0.57415,
+        -0.56425
+      ],
+      "max": [
+        0.84469,
+        1.65636,
+        1.33613
+      ]
+    },
+    "leg_bl": {
+      "min": [
+        -1.30379,
+        -0.16862,
+        0.30209
+      ],
+      "max": [
+        -0.13271,
+        1.68336,
+        1.35613
+      ]
+    },
+    "leg_ml": {
+      "min": [
+        -1.43352,
+        -0.163,
+        -1.3272
+      ],
+      "max": [
+        -0.37737,
+        1.97417,
+        -0.056
+      ]
+    },
+    "leg_mr": {
+      "min": [
+        0.37737,
+        -0.163,
+        -1.3272
+      ],
+      "max": [
+        1.43352,
+        1.97417,
+        -0.056
+      ]
+    },
+    "leg_br": {
+      "min": [
+        0.13272,
+        -0.16862,
+        0.30212
+      ],
+      "max": [
+        1.30379,
+        1.68336,
+        1.35613
+      ]
+    },
+    "claw_r": {
+      "min": [
+        0.13894,
+        0.3064,
+        -0.27488
+      ],
+      "max": [
+        0.42503,
+        0.6646,
+        0.23816
+      ]
+    },
+    "leg_fr": {
+      "min": [
+        0.12107,
+        0.39298,
+        -0.7795
+      ],
+      "max": [
+        0.51179,
+        1.09549,
+        0.11209
+      ]
+    },
+    "claw_l": {
+      "min": [
+        -0.42503,
+        0.3064,
+        -0.27488
+      ],
+      "max": [
+        -0.13894,
+        0.6646,
+        0.23816
+      ]
+    },
+    "leg_fl": {
+      "min": [
+        -0.51179,
+        0.39298,
+        -0.7795
+      ],
+      "max": [
+        -0.12107,
+        1.09549,
+        0.11209
+      ]
+    },
+    "core": {
+      "min": [
+        -0.84469,
+        0.57415,
+        -0.56425
+      ],
+      "max": [
+        0.84469,
+        1.65636,
+        1.33613
+      ]
+    },
+    "leg_fl_flesh": {
+      "min": [
+        -0.51179,
+        0.39298,
+        -0.7795
+      ],
+      "max": [
+        -0.12107,
+        1.09549,
+        0.11209
+      ]
+    },
+    "leg_fr_flesh": {
+      "min": [
+        0.12107,
+        0.39298,
+        -0.7795
+      ],
+      "max": [
+        0.51179,
+        1.09549,
+        0.11209
+      ]
+    },
+    "leg_ml_flesh": {
+      "min": [
+        -1.43352,
+        -0.163,
+        -1.3272
+      ],
+      "max": [
+        -0.37737,
+        1.97417,
+        -0.056
+      ]
+    },
+    "leg_mr_flesh": {
+      "min": [
+        0.37737,
+        -0.163,
+        -1.3272
+      ],
+      "max": [
+        1.43352,
+        1.97417,
+        -0.056
+      ]
+    },
+    "leg_bl_flesh": {
+      "min": [
+        -1.30379,
+        -0.16862,
+        0.30209
+      ],
+      "max": [
+        -0.13271,
+        1.68336,
+        1.35613
+      ]
+    },
+    "leg_br_flesh": {
+      "min": [
+        0.13272,
+        -0.16862,
+        0.30212
+      ],
+      "max": [
+        1.30379,
+        1.68336,
+        1.35613
+      ]
+    }
+  },
+  "_hitVolumesComment": "conservative refined poly_mesh bounds in model-local blocks.",
+  "_legsComment": "HD2 lists Front Leg Armor x2, Rear Leg Armor x2 and Leg Flesh x4 - i.e. four armoured legs plus two claw-arms. This rig has SIX legs (front/middle/back pairs), so the mapping is: front pair = HD2 'Front Leg Armor' (60% to Main), middle and back pairs = HD2 'Rear Leg Armor' (50% to Main). The claws are separate parts because the rig gives them their own bones and HD2 gives them their own HP.",
+  "_exdrComment": "爆抗 (explosion resistance) is the chart column we were not modelling at all. 25% on everything except the core. Without it a GL-21 could grind a Behemoth down from the front on splash alone: its AP3 rounds ricochet off the AV4 plate, but the explosion defaulted to legacy AP4, landed at 65%, and went straight to main health through the plate's 100% toMain."
+}

@@ -1,0 +1,155 @@
+{
+  "geometry": "geometry.myhd2.terminid_warrior",
+  "visible": {
+    "body": {
+      "bones": [
+        "boss",
+        "r_collar",
+        "l_collar"
+      ]
+    },
+    "head": {
+      "bones": [
+        "neck",
+        "head",
+        "l_mandible_1",
+        "l_mandible_2",
+        "big_jaw",
+        "r_mandible_1",
+        "r_mandible_2",
+        "mouth",
+        "jaw_upper_1",
+        "jaw_lower_1",
+        "head_plate"
+      ]
+    },
+    "abdomen": {
+      "bones": [
+        "spine_lower_1",
+        "spine_lower_2",
+        "spine_lower_3",
+        "spine_lower_4"
+      ]
+    },
+    "claw_right": {
+      "bones": [
+        "r_claw_1",
+        "r_claw_2",
+        "r_claw_3",
+        "r_claw_5"
+      ]
+    },
+    "claw_left": {
+      "bones": [
+        "l_claw_1",
+        "l_claw_2",
+        "l_claw_3",
+        "l_claw_5"
+      ]
+    },
+    "leg_fr": {
+      "bones": [
+        "r_front_leg_1",
+        "r_front_leg_2",
+        "r_front_leg_3"
+      ]
+    },
+    "leg_fl": {
+      "bones": [
+        "l_front_leg_1",
+        "l_front_leg_2",
+        "l_front_leg_3"
+      ]
+    },
+    "leg_rr": {
+      "bones": [
+        "r_rear_leg_1",
+        "r_rear_leg_2",
+        "r_rear_leg_3"
+      ]
+    },
+    "leg_rl": {
+      "bones": [
+        "l_rear_leg_1",
+        "l_rear_leg_2",
+        "l_rear_leg_3"
+      ]
+    }
+  },
+  "folded": {
+    "body": {
+      "bones": [
+        "boss",
+        "r_collar",
+        "l_collar"
+      ]
+    },
+    "head": {
+      "bones": [
+        "neck",
+        "head",
+        "l_mandible_1",
+        "l_mandible_2",
+        "big_jaw",
+        "r_mandible_1",
+        "r_mandible_2",
+        "mouth",
+        "jaw_upper_1",
+        "jaw_lower_1",
+        "head_plate"
+      ]
+    },
+    "abdomen": {
+      "bones": [
+        "spine_lower_1",
+        "spine_lower_2",
+        "spine_lower_3",
+        "spine_lower_4"
+      ]
+    },
+    "claw_right": {
+      "bones": [
+        "r_claw_1",
+        "r_claw_2",
+        "r_claw_3",
+        "r_claw_5"
+      ]
+    },
+    "claw_left": {
+      "bones": [
+        "l_claw_1",
+        "l_claw_2",
+        "l_claw_3",
+        "l_claw_5"
+      ]
+    },
+    "leg_fr": {
+      "bones": [
+        "r_front_leg_1",
+        "r_front_leg_2",
+        "r_front_leg_3"
+      ]
+    },
+    "leg_fl": {
+      "bones": [
+        "l_front_leg_1",
+        "l_front_leg_2",
+        "l_front_leg_3"
+      ]
+    },
+    "leg_rr": {
+      "bones": [
+        "r_rear_leg_1",
+        "r_rear_leg_2",
+        "r_rear_leg_3"
+      ]
+    },
+    "leg_rl": {
+      "bones": [
+        "l_rear_leg_1",
+        "l_rear_leg_2",
+        "l_rear_leg_3"
+      ]
+    }
+  }
+}

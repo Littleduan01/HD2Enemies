@@ -1,0 +1,54 @@
+{
+  "species": "hive_guard",
+  "parts": {
+    "claw_left": {
+      "label": "左钩爪",
+      "hideBones": [
+        "l_claw_1"
+      ],
+      "showBones": [],
+      "requires": []
+    },
+    "claw_right": {
+      "label": "右钩爪",
+      "hideBones": [
+        "r_claw_1"
+      ],
+      "showBones": [],
+      "requires": []
+    },
+    "leg_fl": {
+      "label": "左前腿",
+      "hideBones": [
+        "l_front_leg_1"
+      ],
+      "showBones": [],
+      "requires": []
+    },
+    "leg_fr": {
+      "label": "右前腿",
+      "hideBones": [
+        "r_front_leg_1"
+      ],
+      "showBones": [],
+      "requires": []
+    },
+    "leg_rl": {
+      "label": "左后腿",
+      "hideBones": [
+        "l_rear_leg_1"
+      ],
+      "showBones": [],
+      "requires": []
+    },
+    "leg_rr": {
+      "label": "右后腿",
+      "hideBones": [
+        "r_rear_leg_1"
+      ],
+      "showBones": [],
+      "requires": []
+    }
+  },
+  "added": []
+}

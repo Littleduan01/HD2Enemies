@@ -1,0 +1,27 @@
+// Isolated -D replay. Reuse the project's locked Minecraft dependencies,
+// without editing the build, packaging a JAR or launching a game process.
+gradle.afterProject { p ->
+    if (p != p.rootProject || p.name != 'hd2enemies') return
+    def repo = p.file('../..')
+    def dst = new File(repo, 'out/-d-local/fixture')
+    def pkg = 'com/myhd2/hd2enemies/climb'
+    def compile = p.tasks.register('compileClimbFixture', JavaCompile) {
+        classpath = p.sourceSets.main.compileClasspath
+        source p.file("src/main/java/$pkg/ClimbPath.java")
+        source p.file("src/main/java/$pkg/SurfacePose.java")
+        source p.file("src/test/java/$pkg/ClimbPathTest.java")
+        source p.file("tools/swarm/tests/ClimbYardTest.java")
+        destinationDirectory.set(dst)
+        options.compilerArgs.add('-proc:none')
+    }
+    def tasks = ['ClimbPathTest','ClimbYardTest'].collect { name ->
+        p.tasks.register("replay$name", JavaExec) {
+            dependsOn compile
+            workingDir repo
+            classpath = p.files(dst) + p.sourceSets.main.compileClasspath
+            mainClass = "com.myhd2.hd2enemies.climb.$name"
+            jvmArgs '-Xmx256m', '-XX:ActiveProcessorCount=2'
+        }
+    }
+    p.tasks.register('climbReplay') { dependsOn tasks }
+}

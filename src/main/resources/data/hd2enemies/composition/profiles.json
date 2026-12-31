@@ -1,0 +1,391 @@
+{
+ "_comment": ". Bile Titans use their species weight in D8+ breaches and objective guards. Patrols and ambient groups exclude SUPER_HEAVY. Existing per-group limits and debug weights are unchanged.",
+ "difficulties": [
+  {
+   "id": 1,
+   "budgetMultiplier": 0.65,
+   "minBudget": 0,
+   "maxBudget": 100,
+   "maxEntitiesPerGroup": 10,
+   "maxHeavyPerGroup": 0,
+   "maxSuperHeavyPerGroup": 0,
+   "allowedRoles": [
+    "LIGHT",
+    "MEDIUM",
+    "ARMORED_MEDIUM"
+   ],
+   "roleWeightMultipliers": {
+    "LIGHT": 1.5,
+    "MEDIUM": 1.15,
+    "ARMORED_MEDIUM": 0.55,
+    "HEAVY": 0.0,
+    "SUPER_HEAVY": 0.0,
+    "SPECIAL": 0.0
+   },
+   "encounterMultipliers": {
+    "hd2enemies:patrol": 1.0,
+    "hd2enemies:breach": 1.0,
+    "hd2enemies:objective_guard": 1.0,
+    "hd2enemies:ambient": 1.0,
+    "hd2enemies:debug": 1.0
+   }
+  },
+  {
+   "id": 2,
+   "budgetMultiplier": 0.75,
+   "minBudget": 0,
+   "maxBudget": 120,
+   "maxEntitiesPerGroup": 12,
+   "maxHeavyPerGroup": 0,
+   "maxSuperHeavyPerGroup": 0,
+   "allowedRoles": [
+    "LIGHT",
+    "MEDIUM",
+    "ARMORED_MEDIUM"
+   ],
+   "roleWeightMultipliers": {
+    "LIGHT": 1.4,
+    "MEDIUM": 1.15,
+    "ARMORED_MEDIUM": 0.7,
+    "HEAVY": 0.0,
+    "SUPER_HEAVY": 0.0,
+    "SPECIAL": 0.0
+   },
+   "encounterMultipliers": {
+    "hd2enemies:patrol": 1.0,
+    "hd2enemies:breach": 1.0,
+    "hd2enemies:objective_guard": 1.0,
+    "hd2enemies:ambient": 1.0,
+    "hd2enemies:debug": 1.0
+   }
+  },
+  {
+   "id": 3,
+   "budgetMultiplier": 0.85,
+   "minBudget": 0,
+   "maxBudget": 140,
+   "maxEntitiesPerGroup": 15,
+   "maxHeavyPerGroup": 0,
+   "maxSuperHeavyPerGroup": 0,
+   "allowedRoles": [
+    "LIGHT",
+    "MEDIUM",
+    "ARMORED_MEDIUM"
+   ],
+   "roleWeightMultipliers": {
+    "LIGHT": 1.25,
+    "MEDIUM": 1.2,
+    "ARMORED_MEDIUM": 0.8,
+    "HEAVY": 0.0,
+    "SUPER_HEAVY": 0.0,
+    "SPECIAL": 0.0
+   },
+   "encounterMultipliers": {
+    "hd2enemies:patrol": 1.0,
+    "hd2enemies:breach": 1.0,
+    "hd2enemies:objective_guard": 1.0,
+    "hd2enemies:ambient": 1.0,
+    "hd2enemies:debug": 1.0
+   }
+  },
+  {
+   "id": 4,
+   "budgetMultiplier": 0.95,
+   "minBudget": 0,
+   "maxBudget": 160,
+   "maxEntitiesPerGroup": 18,
+   "maxHeavyPerGroup": 0,
+   "maxSuperHeavyPerGroup": 0,
+   "allowedRoles": [
+    "LIGHT",
+    "MEDIUM",
+    "ARMORED_MEDIUM"
+   ],
+   "roleWeightMultipliers": {
+    "LIGHT": 1.1,
+    "MEDIUM": 1.2,
+    "ARMORED_MEDIUM": 0.9,
+    "HEAVY": 0.0,
+    "SUPER_HEAVY": 0.0,
+    "SPECIAL": 0.0
+   },
+   "encounterMultipliers": {
+    "hd2enemies:patrol": 1.0,
+    "hd2enemies:breach": 1.0,
+    "hd2enemies:objective_guard": 1.0,
+    "hd2enemies:ambient": 1.0,
+    "hd2enemies:debug": 1.0
+   }
+  },
+  {
+   "id": 5,
+   "budgetMultiplier": 1.05,
+   "minBudget": 0,
+   "maxBudget": 180,
+   "maxEntitiesPerGroup": 21,
+   "maxHeavyPerGroup": 1,
+   "maxSuperHeavyPerGroup": 0,
+   "allowedRoles": [
+    "LIGHT",
+    "MEDIUM",
+    "ARMORED_MEDIUM",
+    "HEAVY"
+   ],
+   "roleWeightMultipliers": {
+    "LIGHT": 1.0,
+    "MEDIUM": 1.2,
+    "ARMORED_MEDIUM": 1.0,
+    "HEAVY": 0.15,
+    "SUPER_HEAVY": 0.0,
+    "SPECIAL": 0.0
+   },
+   "encounterMultipliers": {
+    "hd2enemies:patrol": 1.0,
+    "hd2enemies:breach": 1.0,
+    "hd2enemies:objective_guard": 1.0,
+    "hd2enemies:ambient": 1.0,
+    "hd2enemies:debug": 1.0
+   }
+  },
+  {
+   "id": 6,
+   "budgetMultiplier": 1.2,
+   "minBudget": 0,
+   "maxBudget": 200,
+   "maxEntitiesPerGroup": 24,
+   "maxHeavyPerGroup": 1,
+   "maxSuperHeavyPerGroup": 0,
+   "allowedRoles": [
+    "LIGHT",
+    "MEDIUM",
+    "ARMORED_MEDIUM",
+    "HEAVY"
+   ],
+   "roleWeightMultipliers": {
+    "LIGHT": 0.9,
+    "MEDIUM": 1.2,
+    "ARMORED_MEDIUM": 1.1,
+    "HEAVY": 0.2,
+    "SUPER_HEAVY": 0.0,
+    "SPECIAL": 0.0
+   },
+   "encounterMultipliers": {
+    "hd2enemies:patrol": 1.0,
+    "hd2enemies:breach": 1.0,
+    "hd2enemies:objective_guard": 1.0,
+    "hd2enemies:ambient": 1.0,
+    "hd2enemies:debug": 1.0
+   }
+  },
+  {
+   "id": 7,
+   "budgetMultiplier": 1.35,
+   "minBudget": 0,
+   "maxBudget": 220,
+   "maxEntitiesPerGroup": 25,
+   "maxHeavyPerGroup": 1,
+   "maxSuperHeavyPerGroup": 0,
+   "allowedRoles": [
+    "LIGHT",
+    "MEDIUM",
+    "ARMORED_MEDIUM",
+    "HEAVY"
+   ],
+   "roleWeightMultipliers": {
+    "LIGHT": 0.8,
+    "MEDIUM": 1.15,
+    "ARMORED_MEDIUM": 1.15,
+    "HEAVY": 0.25,
+    "SUPER_HEAVY": 0.0,
+    "SPECIAL": 0.0
+   },
+   "encounterMultipliers": {
+    "hd2enemies:patrol": 1.0,
+    "hd2enemies:breach": 1.0,
+    "hd2enemies:objective_guard": 1.0,
+    "hd2enemies:ambient": 1.0,
+    "hd2enemies:debug": 1.0
+   }
+  },
+  {
+   "id": 8,
+   "budgetMultiplier": 1.5,
+   "minBudget": 0,
+   "maxBudget": 240,
+   "maxEntitiesPerGroup": 26,
+   "maxHeavyPerGroup": 2,
+   "maxSuperHeavyPerGroup": 1,
+   "allowedRoles": [
+    "LIGHT",
+    "MEDIUM",
+    "ARMORED_MEDIUM",
+    "HEAVY",
+    "SUPER_HEAVY"
+   ],
+   "roleWeightMultipliers": {
+    "LIGHT": 0.75,
+    "MEDIUM": 1.1,
+    "ARMORED_MEDIUM": 1.2,
+    "HEAVY": 0.3,
+    "SUPER_HEAVY": 0.15,
+    "SPECIAL": 0.0
+   },
+   "encounterMultipliers": {
+    "hd2enemies:patrol": 1.0,
+    "hd2enemies:breach": 1.0,
+    "hd2enemies:objective_guard": 1.0,
+    "hd2enemies:ambient": 1.0,
+    "hd2enemies:debug": 1.0
+   }
+  },
+  {
+   "id": 9,
+   "budgetMultiplier": 1.7,
+   "minBudget": 0,
+   "maxBudget": 260,
+   "maxEntitiesPerGroup": 27,
+   "maxHeavyPerGroup": 2,
+   "maxSuperHeavyPerGroup": 1,
+   "allowedRoles": [
+    "LIGHT",
+    "MEDIUM",
+    "ARMORED_MEDIUM",
+    "HEAVY",
+    "SUPER_HEAVY"
+   ],
+   "roleWeightMultipliers": {
+    "LIGHT": 0.7,
+    "MEDIUM": 1.05,
+    "ARMORED_MEDIUM": 1.2,
+    "HEAVY": 0.35,
+    "SUPER_HEAVY": 0.25,
+    "SPECIAL": 0.0
+   },
+   "encounterMultipliers": {
+    "hd2enemies:patrol": 1.0,
+    "hd2enemies:breach": 1.0,
+    "hd2enemies:objective_guard": 1.0,
+    "hd2enemies:ambient": 1.0,
+    "hd2enemies:debug": 1.0
+   }
+  },
+  {
+   "id": 10,
+   "budgetMultiplier": 1.9,
+   "minBudget": 0,
+   "maxBudget": 280,
+   "maxEntitiesPerGroup": 28,
+   "maxHeavyPerGroup": 2,
+   "maxSuperHeavyPerGroup": 1,
+   "allowedRoles": [
+    "LIGHT",
+    "MEDIUM",
+    "ARMORED_MEDIUM",
+    "HEAVY",
+    "SUPER_HEAVY"
+   ],
+   "roleWeightMultipliers": {
+    "LIGHT": 0.7,
+    "MEDIUM": 1.0,
+    "ARMORED_MEDIUM": 1.2,
+    "HEAVY": 0.4,
+    "SUPER_HEAVY": 0.35,
+    "SPECIAL": 0.0
+   },
+   "encounterMultipliers": {
+    "hd2enemies:patrol": 1.0,
+    "hd2enemies:breach": 1.0,
+    "hd2enemies:objective_guard": 1.0,
+    "hd2enemies:ambient": 1.0,
+    "hd2enemies:debug": 1.0
+   }
+  }
+ ],
+ "encounters": [
+  {
+   "id": "hd2enemies:patrol",
+   "budgetMultiplier": 0.8,
+   "minEntities": 2,
+   "maxEntities": 12,
+   "roleWeightMultipliers": {
+    "LIGHT": 1.2,
+    "MEDIUM": 1.0,
+    "ARMORED_MEDIUM": 0.8,
+    "HEAVY": 0.25,
+    "SUPER_HEAVY": 0.0,
+    "SPECIAL": 1.0
+   },
+   "speciesWeightMultipliers": {},
+   "requiredTags": [],
+   "forbiddenTags": []
+  },
+  {
+   "id": "hd2enemies:breach",
+   "budgetMultiplier": 1.5,
+   "minEntities": 4,
+   "maxEntities": 30,
+   "roleWeightMultipliers": {
+    "LIGHT": 0.85,
+    "MEDIUM": 1.1,
+    "ARMORED_MEDIUM": 1.15,
+    "HEAVY": 1.2,
+    "SUPER_HEAVY": 1.0,
+    "SPECIAL": 1.0
+   },
+   "speciesWeightMultipliers": {},
+   "requiredTags": [],
+   "forbiddenTags": []
+  },
+  {
+   "id": "hd2enemies:objective_guard",
+   "budgetMultiplier": 1.1,
+   "minEntities": 3,
+   "maxEntities": 20,
+   "roleWeightMultipliers": {
+    "LIGHT": 0.9,
+    "MEDIUM": 1.0,
+    "ARMORED_MEDIUM": 1.35,
+    "HEAVY": 0.7,
+    "SUPER_HEAVY": 0.5,
+    "SPECIAL": 1.0
+   },
+   "speciesWeightMultipliers": {},
+   "requiredTags": [],
+   "forbiddenTags": []
+  },
+  {
+   "id": "hd2enemies:ambient",
+   "budgetMultiplier": 0.45,
+   "minEntities": 1,
+   "maxEntities": 6,
+   "roleWeightMultipliers": {
+    "LIGHT": 1.4,
+    "MEDIUM": 0.9,
+    "ARMORED_MEDIUM": 0.5,
+    "HEAVY": 0.0,
+    "SUPER_HEAVY": 0.0,
+    "SPECIAL": 1.0
+   },
+   "speciesWeightMultipliers": {},
+   "requiredTags": [],
+   "forbiddenTags": []
+  },
+  {
+   "id": "hd2enemies:debug",
+   "budgetMultiplier": 1.0,
+   "minEntities": 0,
+   "maxEntities": 32,
+   "roleWeightMultipliers": {
+    "LIGHT": 1.0,
+    "MEDIUM": 1.0,
+    "ARMORED_MEDIUM": 1.0,
+    "HEAVY": 1.0,
+    "SUPER_HEAVY": 1.0,
+    "SPECIAL": 1.0
+   },
+   "speciesWeightMultipliers": {},
+   "requiredTags": [],
+   "forbiddenTags": []
+  }
+ ]
+}

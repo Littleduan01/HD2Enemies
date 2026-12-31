@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.myhd2.hd2enemies.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "GeckoGsonMixin"
+  ],
+  "client": [],
+  "server": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.myhd2.hd2physicslab.mixin",
+  "plugin": "com.myhd2.hd2physicslab.integration.CombatMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "TerminidPoseMixin",
+    "TitanFirstLossMixin",
+    "TitanLegBleedMixin",
+    "StaticMeshShootMessageMixin",
+    "StaticMeshBulletSpawnMixin",
+    "StaticMeshProjectileMixin",
+    "StaticMeshCandidatesMixin",
+    "DamageToleranceAccess",
+    "MovingMeshDamageMixin",
+    "ReactionDamageMixin",
+    "TitanDeckMixin",
+    "DeckCollisionMixin",
+    "DeckPlayerMixin",
+    "PodBeaconMixin"
+  ],
+  "client": [
+    "client.GeoModelPoseMixin",
+    "client.CombatPhaseMixin",
+    "client.CombatFrameMixin",
+    "client.ServerClipOverrideMixin",
+    "client.ShootPacketRenderTimeMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

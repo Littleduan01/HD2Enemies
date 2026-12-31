@@ -1,0 +1,386 @@
+{
+  "species": "behemoth_charger",
+  "parts": {
+    "head": {
+      "label": "头部脱落",
+      "hideBones": [
+        "neck1__intact",
+        "head1__intact",
+        "head2__intact",
+        "headplate1__intact",
+        "upper_jaw1__intact",
+        "lower_jaw1__intact",
+        "pincer_l__intact",
+        "pincer_r"
+      ],
+      "showBones": [
+        "neck1__gib"
+      ],
+      "requires": []
+    },
+    "butt": {
+      "label": "尾囊破裂",
+      "hideBones": [
+        "butt_flab1__intact",
+        "butt_flab2__intact",
+        "butt_flab3__intact"
+      ],
+      "showBones": [
+        "butt_flab1__gib",
+        "butt_flab2__gib",
+        "butt_flab3__gib"
+      ],
+      "requires": []
+    },
+    "claw_l": {
+      "label": "左小钩脱落",
+      "hideBones": [
+        "front_leg_l_claw"
+      ],
+      "showBones": [],
+      "requires": []
+    },
+    "leg_fl": {
+      "label": "左腹足 · 破甲",
+      "hideBones": [
+        "front_leg_1_l__intact",
+        "front_leg_2_l__intact",
+        "front_leg_3_l__intact"
+      ],
+      "showBones": [
+        "front_leg_1_l__dmg",
+        "front_leg_2_l__dmg",
+        "front_leg_3_l__dmg"
+      ],
+      "requires": []
+    },
+    "leg_fl_flesh": {
+      "label": "左腹足 · 断肢",
+      "hideBones": [
+        "front_leg_1_l__dmg",
+        "front_leg_2_l__dmg",
+        "front_leg_3_l__dmg",
+        "front_leg_l_claw"
+      ],
+      "showBones": [
+        "front_leg_1_l__gib"
+      ],
+      "requires": [
+        "leg_fl"
+      ]
+    },
+    "leg_ml": {
+      "label": "左前承重腿 · 破甲",
+      "hideBones": [
+        "middle_leg_1_l__intact",
+        "middle_leg_2_l__intact",
+        "middle_leg_3_l__intact"
+      ],
+      "showBones": [
+        "middle_leg_1_l__dmg",
+        "middle_leg_2_l__dmg",
+        "middle_leg_3_l__dmg"
+      ],
+      "requires": []
+    },
+    "leg_ml_flesh": {
+      "label": "左前承重腿 · 断肢",
+      "hideBones": [
+        "middle_leg_1_l__dmg",
+        "middle_leg_2_l__dmg",
+        "middle_leg_3_l__dmg"
+      ],
+      "showBones": [
+        "middle_leg_1_l__gib"
+      ],
+      "requires": [
+        "leg_ml"
+      ]
+    },
+    "leg_bl": {
+      "label": "左后承重腿 · 破甲",
+      "hideBones": [
+        "back_leg_1_l__intact",
+        "back_leg_2_l__intact",
+        "back_leg_3_l__intact"
+      ],
+      "showBones": [
+        "back_leg_1_l__dmg",
+        "back_leg_2_l__dmg",
+        "back_leg_3_l__dmg"
+      ],
+      "requires": []
+    },
+    "leg_bl_flesh": {
+      "label": "左后承重腿 · 断肢",
+      "hideBones": [
+        "back_leg_1_l__dmg",
+        "back_leg_2_l__dmg",
+        "back_leg_3_l__dmg"
+      ],
+      "showBones": [
+        "back_leg_1_l__gib"
+      ],
+      "requires": [
+        "leg_bl"
+      ]
+    },
+    "claw_r": {
+      "label": "右小钩脱落",
+      "hideBones": [
+        "front_leg_r_claw"
+      ],
+      "showBones": [],
+      "requires": []
+    },
+    "leg_fr": {
+      "label": "右腹足 · 破甲",
+      "hideBones": [
+        "front_leg_1_r__intact",
+        "front_leg_2_r__intact",
+        "front_leg_3_r__intact"
+      ],
+      "showBones": [
+        "front_leg_1_r__dmg",
+        "front_leg_2_r__dmg",
+        "front_leg_3_r__dmg"
+      ],
+      "requires": []
+    },
+    "leg_fr_flesh": {
+      "label": "右腹足 · 断肢",
+      "hideBones": [
+        "front_leg_1_r__dmg",
+        "front_leg_2_r__dmg",
+        "front_leg_3_r__dmg",
+        "front_leg_r_claw"
+      ],
+      "showBones": [
+        "front_leg_1_r__gib"
+      ],
+      "requires": [
+        "leg_fr"
+      ]
+    },
+    "leg_mr": {
+      "label": "右前承重腿 · 破甲",
+      "hideBones": [
+        "middle_leg_1_r__intact",
+        "middle_leg_2_r__intact",
+        "middle_leg_3_r__intact"
+      ],
+      "showBones": [
+        "middle_leg_1_r__dmg",
+        "middle_leg_2_r__dmg",
+        "middle_leg_3_r__dmg"
+      ],
+      "requires": []
+    },
+    "leg_mr_flesh": {
+      "label": "右前承重腿 · 断肢",
+      "hideBones": [
+        "middle_leg_1_r__dmg",
+        "middle_leg_2_r__dmg",
+        "middle_leg_3_r__dmg"
+      ],
+      "showBones": [
+        "middle_leg_1_r__gib"
+      ],
+      "requires": [
+        "leg_mr"
+      ]
+    },
+    "leg_br": {
+      "label": "右后承重腿 · 破甲",
+      "hideBones": [
+        "back_leg_1_r__intact",
+        "back_leg_2_r__intact",
+        "back_leg_3_r__intact"
+      ],
+      "showBones": [
+        "back_leg_1_r__dmg",
+        "back_leg_2_r__dmg",
+        "back_leg_3_r__dmg"
+      ],
+      "requires": []
+    },
+    "leg_br_flesh": {
+      "label": "右后承重腿 · 断肢",
+      "hideBones": [
+        "back_leg_1_r__dmg",
+        "back_leg_2_r__dmg",
+        "back_leg_3_r__dmg"
+      ],
+      "showBones": [
+        "back_leg_1_r__gib"
+      ],
+      "requires": [
+        "leg_br"
+      ]
+    },
+    "torso_armor_l": {
+      "label": "左胸背甲 · 小破",
+      "hideBones": [
+        "shield1_l_shell",
+        "shield2_l_shell"
+      ],
+      "showBones": [
+        "shield1__breach_l"
+      ],
+      "requires": [],
+      "source": "torso_armor",
+      "tier": "small",
+      "side": "l",
+      "zone": "左胸背甲"
+    },
+    "torso_armor_l_heavy": {
+      "label": "左胸背甲 · 重破",
+      "hideBones": [
+        "shield2_l_shell_rim",
+        "shield1__breach_l"
+      ],
+      "showBones": [
+        "shield1__shatter_l"
+      ],
+      "requires": [
+        "torso_armor_l"
+      ],
+      "source": "torso_armor",
+      "tier": "heavy",
+      "side": "l",
+      "zone": "左胸背甲"
+    },
+    "rear_armor_l": {
+      "label": "左后背甲 · 小破",
+      "hideBones": [
+        "shield3_l_shell",
+        "shield4_l_shell",
+        "shield5_l_shell",
+        "shield6_l_shell"
+      ],
+      "showBones": [
+        "shield4__breach_l"
+      ],
+      "requires": [],
+      "source": "rear_armor",
+      "tier": "small",
+      "side": "l",
+      "zone": "左后背甲"
+    },
+    "rear_armor_l_heavy": {
+      "label": "左后背甲 · 重破",
+      "hideBones": [
+        "shield3_l_shell_rim",
+        "shield6_l_shell_rim",
+        "shield4__breach_l"
+      ],
+      "showBones": [
+        "shield4__shatter_l"
+      ],
+      "requires": [
+        "rear_armor_l"
+      ],
+      "source": "rear_armor",
+      "tier": "heavy",
+      "side": "l",
+      "zone": "左后背甲"
+    },
+    "torso_armor_r": {
+      "label": "右胸背甲 · 小破",
+      "hideBones": [
+        "shield1_r_shell",
+        "shield2_r_shell"
+      ],
+      "showBones": [
+        "shield1__breach_r"
+      ],
+      "requires": [],
+      "source": "torso_armor",
+      "tier": "small",
+      "side": "r",
+      "zone": "右胸背甲"
+    },
+    "torso_armor_r_heavy": {
+      "label": "右胸背甲 · 重破",
+      "hideBones": [
+        "shield1_r_shell_rim",
+        "shield2_r_shell_rim",
+        "shield1__breach_r"
+      ],
+      "showBones": [
+        "shield1__shatter_r"
+      ],
+      "requires": [
+        "torso_armor_r"
+      ],
+      "source": "torso_armor",
+      "tier": "heavy",
+      "side": "r",
+      "zone": "右胸背甲"
+    },
+    "rear_armor_r": {
+      "label": "右后背甲 · 小破",
+      "hideBones": [
+        "shield3_r_shell",
+        "shield4_r_shell",
+        "shield5_r_shell",
+        "shield6_r_shell"
+      ],
+      "showBones": [
+        "shield4__breach_r"
+      ],
+      "requires": [],
+      "source": "rear_armor",
+      "tier": "small",
+      "side": "r",
+      "zone": "右后背甲"
+    },
+    "rear_armor_r_heavy": {
+      "label": "右后背甲 · 重破",
+      "hideBones": [
+        "shield3_r_shell_rim",
+        "shield6_r_shell_rim",
+        "shield4__breach_r"
+      ],
+      "showBones": [
+        "shield4__shatter_r"
+      ],
+      "requires": [
+        "rear_armor_r"
+      ],
+      "source": "rear_armor",
+      "tier": "heavy",
+      "side": "r",
+      "zone": "右后背甲"
+    }
+  },
+  "added": [
+    "shield1_l_shell",
+    "shield1_r_shell",
+    "shield2_l_shell",
+    "shield2_r_shell",
+    "shield3_l_shell",
+    "shield3_r_shell",
+    "shield4_l_shell",
+    "shield4_r_shell",
+    "shield5_l_shell",
+    "shield5_r_shell",
+    "shield6_l_shell",
+    "shield6_r_shell",
+    "shield2_l_shell_rim",
+    "shield1__breach_l",
+    "shield1__shatter_l",
+    "shield3_l_shell_rim",
+    "shield6_l_shell_rim",
+    "shield4__breach_l",
+    "shield4__shatter_l",
+    "shield1_r_shell_rim",
+    "shield2_r_shell_rim",
+    "shield1__breach_r",
+    "shield1__shatter_r",
+    "shield3_r_shell_rim",
+    "shield6_r_shell_rim",
+    "shield4__breach_r",
+    "shield4__shatter_r"
+  ]
+}

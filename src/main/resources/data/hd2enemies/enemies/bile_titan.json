@@ -1,0 +1,2043 @@
+{
+  "speciesId": "hd2enemies:bile_titan",
+  "displayName": "Bile Titan",
+  "spawnCost": 24,
+  "compositionWeight": 0.05,
+  "minDifficulty": 8,
+  "maxDifficulty": -1,
+  "minPerGroup": 0,
+  "maxPerGroup": 1,
+  "role": "SUPER_HEAVY",
+  "tags": [
+    "organic",
+    "armored",
+    "super_heavy"
+  ],
+  "_comment": "HD2's internal unit name is `cha_strider`, NOT `cha_bile_titan` - the game ships no `bile_titan` unit at all, only an audio bank with that name. section 1.1. ---- spawnCost / compositionWeight / minDifficulty / maxPerGroup are POC: HD2 gives the Titan a minimum difficulty of Challenging but ships no composition weights, and this project's difficulty table is itself POC. 24 is double the Behemoth's 12 because the Titan is a size class above it; maxPerGroup 1 because the chart's size class is Massive and two of them in one group is not a fight, it is a cutscene. ---- role SUPER_HEAVY: the enum member already existed (SpawnRole.java) and the composition profiles already carry a SUPER_HEAVY weight column, but every difficulty currently sets that weight to 0.0 - so this species cannot spawn until turns it on.",
+  "hitTransform": {
+    "mirrorX": 1.0,
+    "mirrorZ": 1.0,
+    "yawOffsetDeg": 0.0,
+    "scale": 1.0
+  },
+  "global": {
+    "maxHealth": 6500,
+    "staggerThreshold": 500,
+    "gibOverkillFactor": 0.0,
+    "reinforcementCallerWeight": 0.0,
+    "movementPenalty": [
+      {
+        "brokenAtLeast": 12,
+        "multiplier": 0.9
+      },
+      {
+        "brokenAtLeast": 24,
+        "multiplier": 0.7
+      },
+      {
+        "brokenAtLeast": 36,
+        "multiplier": 0.45
+      }
+    ],
+    "multipart": true,
+    "bleedPool": 1000.0,
+    "bleedPerSecond": 100.0,
+    "overkillCap": true,
+    "_comment": " local reference. body and exposed core relay damage to main HP without a separate break."
+  },
+  "parts": {
+    "head": {
+      "index": 0,
+      "bones": [
+        "head",
+        "jaw",
+        "jaw_upper",
+        "head_entrails1_1"
+      ],
+      "armor": 4,
+      "partHp": 1500,
+      "durability": 0.95,
+      "toMain": 1,
+      "onDestroyed": "KILL_ENTITY",
+      "tags": [
+        "limb",
+        "weak_point"
+      ],
+      "brokenVisual": {
+        "hideBones": [
+          "head__intact",
+          "jaw",
+          "jaw_upper__intact",
+          "head_entrails1_1"
+        ],
+        "showBones": [
+          "head__dmg",
+          "jaw_upper__dmg"
+        ]
+      },
+      "explosionResistance": 0.5,
+      "damageMultiplier": 1.0
+    },
+    "torso_armor": {
+      "index": 1,
+      "bones": [
+        "backplate1",
+        "backplate2",
+        "backplate3",
+        "backplate4",
+        "backplate5",
+        "backplate6"
+      ],
+      "armor": 4,
+      "partHp": 1500,
+      "durability": 1,
+      "toMain": 1,
+      "onDestroyed": "NONE",
+      "tags": [
+        "armor",
+        "front"
+      ],
+      "brokenVisual": {
+        "hideBones": [
+          "backplate1",
+          "backplate2",
+          "backplate3",
+          "backplate4",
+          "backplate5",
+          "backplate6"
+        ]
+      },
+      "explosionResistance": 0.5,
+      "damageMultiplier": 1.0
+    },
+    "core": {
+      "index": 2,
+      "bones": [
+        "boss",
+        "spine_upper_1",
+        "spine_lower_1",
+        "spine_lower_2"
+      ],
+      "armor": 0,
+      "partHp": 0,
+      "durability": 0.7,
+      "toMain": 1,
+      "onDestroyed": "NONE",
+      "tags": [
+        "weak_point",
+        "soft_target",
+        "core",
+        "main_relay",
+        "exposed_core"
+      ],
+      "brokenVisual": {
+        "hideBones": [
+          "boss__intact",
+          "spine_upper_1__intact",
+          "spine_lower_1__intact",
+          "spine_lower_2__intact"
+        ],
+        "showBones": [
+          "boss__gib",
+          "spine_upper_1__dmg",
+          "spine_lower_1__gib",
+          "spine_lower_2__gib"
+        ]
+      },
+      "explosionResistance": 0.5,
+      "damageMultiplier": 1.0
+    },
+    "underside": {
+      "index": 3,
+      "bones": [
+        "spine_lower_3",
+        "spine_lower_4"
+      ],
+      "armor": 2,
+      "partHp": 4000,
+      "durability": 0.8,
+      "toMain": 0.6,
+      "onDestroyed": "KILL_ENTITY",
+      "tags": [
+        "weak_point",
+        "soft_target",
+        "belly"
+      ],
+      "brokenVisual": {
+        "hideBones": [
+          "spine_lower_3",
+          "spine_lower_4"
+        ]
+      },
+      "hpGroup": "underside",
+      "explosionResistance": 0,
+      "damageMultiplier": 1.0
+    },
+    "butt": {
+      "index": 4,
+      "bones": [
+        "spine_lower_4"
+      ],
+      "armor": 4,
+      "partHp": 3500,
+      "durability": 1,
+      "toMain": 1,
+      "onDestroyed": "KILL_ENTITY",
+      "tags": [
+        "armor",
+        "rear"
+      ],
+      "brokenVisual": {
+        "hideBones": [
+          "spine_lower_4"
+        ]
+      },
+      "explosionResistance": 0.5,
+      "damageMultiplier": 1.0
+    },
+    "claw_l": {
+      "index": 5,
+      "bones": [
+        "l_arm1",
+        "l_arm2",
+        "l_arm3"
+      ],
+      "armor": 4,
+      "partHp": 1000,
+      "durability": 0,
+      "toMain": 1,
+      "onDestroyed": "DISABLE_ATTACK_LEFT",
+      "tags": [
+        "limb",
+        "attack_limb",
+        "side_left"
+      ],
+      "brokenVisual": {
+        "hideBones": [
+          "l_arm1",
+          "l_arm2",
+          "l_arm3"
+        ]
+      },
+      "explosionResistance": 0.5,
+      "damageMultiplier": 1.0
+    },
+    "claw_r": {
+      "index": 6,
+      "bones": [
+        "r_arm1",
+        "r_arm2",
+        "r_arm3"
+      ],
+      "armor": 4,
+      "partHp": 1000,
+      "durability": 0,
+      "toMain": 1,
+      "onDestroyed": "DISABLE_ATTACK_RIGHT",
+      "tags": [
+        "limb",
+        "attack_limb",
+        "side_right"
+      ],
+      "brokenVisual": {
+        "hideBones": [
+          "r_arm1",
+          "r_arm2",
+          "r_arm3"
+        ]
+      },
+      "explosionResistance": 0.5,
+      "damageMultiplier": 1.0
+    },
+    "leg_fl_1": {
+      "index": 7,
+      "bones": [
+        "l_front_leg1"
+      ],
+      "armor": 4,
+      "partHp": 500,
+      "durability": 1.0,
+      "toMain": 1.0,
+      "onDestroyed": "SLOW_MOVEMENT",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "front_leg"
+      ],
+      "_comment": "前左腿第 1 节甲。HD2「Leg Armor (12)」= 4 腿 x 3 节，所以是 12 个独立部位而不是 4 个 —— 合起来会让一根细长斜腿的包围盒罩住腿间空隙，F3+B 下\"打空气\"会判成命中（用户实测反馈）。⚠️ movementPenalty 阈值已同步从 1/2/3 改成 3/6/9。",
+      "brokenVisual": {
+        "hideBones": [
+          "l_front_leg1__intact"
+        ],
+        "showBones": [
+          "l_front_leg1__gib"
+        ]
+      }
+    },
+    "leg_fl_2": {
+      "index": 8,
+      "bones": [
+        "l_front_leg2"
+      ],
+      "armor": 4,
+      "partHp": 500,
+      "durability": 1.0,
+      "toMain": 1.0,
+      "onDestroyed": "SLOW_MOVEMENT",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "front_leg"
+      ],
+      "_comment": "前左腿第 2 节甲。HD2「Leg Armor (12)」= 4 腿 x 3 节，所以是 12 个独立部位而不是 4 个 —— 合起来会让一根细长斜腿的包围盒罩住腿间空隙，F3+B 下\"打空气\"会判成命中（用户实测反馈）。⚠️ movementPenalty 阈值已同步从 1/2/3 改成 3/6/9。",
+      "brokenVisual": {
+        "hideBones": [
+          "l_front_leg2__intact"
+        ],
+        "showBones": [
+          "l_front_leg2__gib"
+        ]
+      }
+    },
+    "leg_fl_3": {
+      "index": 9,
+      "bones": [
+        "l_front_leg3"
+      ],
+      "armor": 4,
+      "partHp": 500,
+      "durability": 1.0,
+      "toMain": 1.0,
+      "onDestroyed": "SLOW_MOVEMENT",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "front_leg"
+      ],
+      "_comment": "前左腿第 3 节甲。HD2「Leg Armor (12)」= 4 腿 x 3 节，所以是 12 个独立部位而不是 4 个 —— 合起来会让一根细长斜腿的包围盒罩住腿间空隙，F3+B 下\"打空气\"会判成命中（用户实测反馈）。⚠️ movementPenalty 阈值已同步从 1/2/3 改成 3/6/9。",
+      "brokenVisual": {
+        "hideBones": [
+          "l_front_leg3__intact"
+        ],
+        "showBones": [
+          "l_front_leg3__gib"
+        ]
+      }
+    },
+    "leg_fr_1": {
+      "index": 10,
+      "bones": [
+        "r_front_leg1"
+      ],
+      "armor": 4,
+      "partHp": 500,
+      "durability": 1.0,
+      "toMain": 1.0,
+      "onDestroyed": "SLOW_MOVEMENT",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "front_leg"
+      ],
+      "_comment": "前右腿第 1 节甲。HD2「Leg Armor (12)」= 4 腿 x 3 节，所以是 12 个独立部位而不是 4 个 —— 合起来会让一根细长斜腿的包围盒罩住腿间空隙，F3+B 下\"打空气\"会判成命中（用户实测反馈）。⚠️ movementPenalty 阈值已同步从 1/2/3 改成 3/6/9。",
+      "brokenVisual": {
+        "hideBones": [
+          "r_front_leg1__intact"
+        ],
+        "showBones": [
+          "r_front_leg1__gib"
+        ]
+      }
+    },
+    "leg_fr_2": {
+      "index": 11,
+      "bones": [
+        "r_front_leg2"
+      ],
+      "armor": 4,
+      "partHp": 500,
+      "durability": 1.0,
+      "toMain": 1.0,
+      "onDestroyed": "SLOW_MOVEMENT",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "front_leg"
+      ],
+      "_comment": "前右腿第 2 节甲。HD2「Leg Armor (12)」= 4 腿 x 3 节，所以是 12 个独立部位而不是 4 个 —— 合起来会让一根细长斜腿的包围盒罩住腿间空隙，F3+B 下\"打空气\"会判成命中（用户实测反馈）。⚠️ movementPenalty 阈值已同步从 1/2/3 改成 3/6/9。",
+      "brokenVisual": {
+        "hideBones": [
+          "r_front_leg2__intact"
+        ],
+        "showBones": [
+          "r_front_leg2__gib"
+        ]
+      }
+    },
+    "leg_fr_3": {
+      "index": 12,
+      "bones": [
+        "r_front_leg3"
+      ],
+      "armor": 4,
+      "partHp": 500,
+      "durability": 1.0,
+      "toMain": 1.0,
+      "onDestroyed": "SLOW_MOVEMENT",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "front_leg"
+      ],
+      "_comment": "前右腿第 3 节甲。HD2「Leg Armor (12)」= 4 腿 x 3 节，所以是 12 个独立部位而不是 4 个 —— 合起来会让一根细长斜腿的包围盒罩住腿间空隙，F3+B 下\"打空气\"会判成命中（用户实测反馈）。⚠️ movementPenalty 阈值已同步从 1/2/3 改成 3/6/9。",
+      "brokenVisual": {
+        "hideBones": [
+          "r_front_leg3__intact"
+        ],
+        "showBones": [
+          "r_front_leg3__gib"
+        ]
+      }
+    },
+    "leg_bl_1": {
+      "index": 13,
+      "bones": [
+        "l_back_leg1"
+      ],
+      "armor": 4,
+      "partHp": 500,
+      "durability": 1.0,
+      "toMain": 1.0,
+      "onDestroyed": "SLOW_MOVEMENT",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "rear_leg"
+      ],
+      "_comment": "后左腿第 1 节甲。HD2「Leg Armor (12)」= 4 腿 x 3 节，所以是 12 个独立部位而不是 4 个 —— 合起来会让一根细长斜腿的包围盒罩住腿间空隙，F3+B 下\"打空气\"会判成命中（用户实测反馈）。⚠️ movementPenalty 阈值已同步从 1/2/3 改成 3/6/9。",
+      "brokenVisual": {
+        "hideBones": [
+          "l_back_leg1__intact"
+        ],
+        "showBones": [
+          "l_back_leg1__gib"
+        ]
+      }
+    },
+    "leg_bl_2": {
+      "index": 14,
+      "bones": [
+        "l_back_leg2"
+      ],
+      "armor": 4,
+      "partHp": 500,
+      "durability": 1.0,
+      "toMain": 1.0,
+      "onDestroyed": "SLOW_MOVEMENT",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "rear_leg"
+      ],
+      "_comment": "后左腿第 2 节甲。HD2「Leg Armor (12)」= 4 腿 x 3 节，所以是 12 个独立部位而不是 4 个 —— 合起来会让一根细长斜腿的包围盒罩住腿间空隙，F3+B 下\"打空气\"会判成命中（用户实测反馈）。⚠️ movementPenalty 阈值已同步从 1/2/3 改成 3/6/9。",
+      "brokenVisual": {
+        "hideBones": [
+          "l_back_leg2__intact"
+        ],
+        "showBones": [
+          "l_back_leg2__gib"
+        ]
+      }
+    },
+    "leg_bl_3": {
+      "index": 15,
+      "bones": [
+        "l_back_leg3"
+      ],
+      "armor": 4,
+      "partHp": 500,
+      "durability": 1.0,
+      "toMain": 1.0,
+      "onDestroyed": "SLOW_MOVEMENT",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "rear_leg"
+      ],
+      "_comment": "后左腿第 3 节甲。HD2「Leg Armor (12)」= 4 腿 x 3 节，所以是 12 个独立部位而不是 4 个 —— 合起来会让一根细长斜腿的包围盒罩住腿间空隙，F3+B 下\"打空气\"会判成命中（用户实测反馈）。⚠️ movementPenalty 阈值已同步从 1/2/3 改成 3/6/9。",
+      "brokenVisual": {
+        "hideBones": [
+          "l_back_leg3__intact"
+        ],
+        "showBones": [
+          "l_back_leg3__gib"
+        ]
+      }
+    },
+    "leg_br_1": {
+      "index": 16,
+      "bones": [
+        "r_back_leg1"
+      ],
+      "armor": 4,
+      "partHp": 500,
+      "durability": 1.0,
+      "toMain": 1.0,
+      "onDestroyed": "SLOW_MOVEMENT",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "rear_leg"
+      ],
+      "_comment": "后右腿第 1 节甲。HD2「Leg Armor (12)」= 4 腿 x 3 节，所以是 12 个独立部位而不是 4 个 —— 合起来会让一根细长斜腿的包围盒罩住腿间空隙，F3+B 下\"打空气\"会判成命中（用户实测反馈）。⚠️ movementPenalty 阈值已同步从 1/2/3 改成 3/6/9。",
+      "brokenVisual": {
+        "hideBones": [
+          "r_back_leg1__intact"
+        ],
+        "showBones": [
+          "r_back_leg1__gib"
+        ]
+      }
+    },
+    "leg_br_2": {
+      "index": 17,
+      "bones": [
+        "r_back_leg2"
+      ],
+      "armor": 4,
+      "partHp": 500,
+      "durability": 1.0,
+      "toMain": 1.0,
+      "onDestroyed": "SLOW_MOVEMENT",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "rear_leg"
+      ],
+      "_comment": "后右腿第 2 节甲。HD2「Leg Armor (12)」= 4 腿 x 3 节，所以是 12 个独立部位而不是 4 个 —— 合起来会让一根细长斜腿的包围盒罩住腿间空隙，F3+B 下\"打空气\"会判成命中（用户实测反馈）。⚠️ movementPenalty 阈值已同步从 1/2/3 改成 3/6/9。",
+      "brokenVisual": {
+        "hideBones": [
+          "r_back_leg2__intact"
+        ],
+        "showBones": [
+          "r_back_leg2__gib"
+        ]
+      }
+    },
+    "leg_br_3": {
+      "index": 18,
+      "bones": [
+        "r_back_leg3"
+      ],
+      "armor": 4,
+      "partHp": 500,
+      "durability": 1.0,
+      "toMain": 1.0,
+      "onDestroyed": "SLOW_MOVEMENT",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "rear_leg"
+      ],
+      "_comment": "后右腿第 3 节甲。HD2「Leg Armor (12)」= 4 腿 x 3 节，所以是 12 个独立部位而不是 4 个 —— 合起来会让一根细长斜腿的包围盒罩住腿间空隙，F3+B 下\"打空气\"会判成命中（用户实测反馈）。⚠️ movementPenalty 阈值已同步从 1/2/3 改成 3/6/9。",
+      "brokenVisual": {
+        "hideBones": [
+          "r_back_leg3__intact"
+        ],
+        "showBones": [
+          "r_back_leg3__gib"
+        ]
+      }
+    },
+    "leg_fl_1_flesh": {
+      "index": 19,
+      "bones": [
+        "l_front_leg1"
+      ],
+      "armor": 4,
+      "partHp": 333,
+      "durability": 1.0,
+      "toMain": 1.0,
+      "onDestroyed": "BLEED",
+      "armorPenaltyFrom": "leg_fl_1",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "soft_target",
+        "leg_flesh"
+      ],
+      "_comment": "前左腿第 1 节肉。HD2 给整条腿 2000，拆成 3 段每段 667，这样一条腿的肉总量仍是 2000。",
+      "brokenVisual": {
+        "hideBones": [
+          "l_front_leg1__gib"
+        ],
+        "showBones": [
+          "l_front_leg1__gib"
+        ]
+      }
+    },
+    "leg_fl_2_flesh": {
+      "index": 20,
+      "bones": [
+        "l_front_leg2"
+      ],
+      "armor": 4,
+      "partHp": 333,
+      "durability": 1.0,
+      "toMain": 1.0,
+      "onDestroyed": "BLEED",
+      "armorPenaltyFrom": "leg_fl_2",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "soft_target",
+        "leg_flesh"
+      ],
+      "_comment": "前左腿第 2 节肉。HD2 给整条腿 2000，拆成 3 段每段 667，这样一条腿的肉总量仍是 2000。",
+      "brokenVisual": {
+        "hideBones": [
+          "l_front_leg2__gib"
+        ]
+      }
+    },
+    "leg_fl_3_flesh": {
+      "index": 21,
+      "bones": [
+        "l_front_leg3"
+      ],
+      "armor": 4,
+      "partHp": 333,
+      "durability": 1.0,
+      "toMain": 1.0,
+      "onDestroyed": "BLEED",
+      "armorPenaltyFrom": "leg_fl_3",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "soft_target",
+        "leg_flesh"
+      ],
+      "_comment": "前左腿第 3 节肉。HD2 给整条腿 2000，拆成 3 段每段 667，这样一条腿的肉总量仍是 2000。",
+      "brokenVisual": {
+        "hideBones": [
+          "l_front_leg3__gib"
+        ]
+      }
+    },
+    "leg_fr_1_flesh": {
+      "index": 22,
+      "bones": [
+        "r_front_leg1"
+      ],
+      "armor": 4,
+      "partHp": 333,
+      "durability": 1.0,
+      "toMain": 1.0,
+      "onDestroyed": "BLEED",
+      "armorPenaltyFrom": "leg_fr_1",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "soft_target",
+        "leg_flesh"
+      ],
+      "_comment": "前右腿第 1 节肉。HD2 给整条腿 2000，拆成 3 段每段 667，这样一条腿的肉总量仍是 2000。",
+      "brokenVisual": {
+        "hideBones": [
+          "r_front_leg1__gib"
+        ],
+        "showBones": [
+          "r_front_leg1__gib"
+        ]
+      }
+    },
+    "leg_fr_2_flesh": {
+      "index": 23,
+      "bones": [
+        "r_front_leg2"
+      ],
+      "armor": 4,
+      "partHp": 333,
+      "durability": 1.0,
+      "toMain": 1.0,
+      "onDestroyed": "BLEED",
+      "armorPenaltyFrom": "leg_fr_2",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "soft_target",
+        "leg_flesh"
+      ],
+      "_comment": "前右腿第 2 节肉。HD2 给整条腿 2000，拆成 3 段每段 667，这样一条腿的肉总量仍是 2000。",
+      "brokenVisual": {
+        "hideBones": [
+          "r_front_leg2__gib"
+        ]
+      }
+    },
+    "leg_fr_3_flesh": {
+      "index": 24,
+      "bones": [
+        "r_front_leg3"
+      ],
+      "armor": 4,
+      "partHp": 333,
+      "durability": 1.0,
+      "toMain": 1.0,
+      "onDestroyed": "BLEED",
+      "armorPenaltyFrom": "leg_fr_3",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "soft_target",
+        "leg_flesh"
+      ],
+      "_comment": "前右腿第 3 节肉。HD2 给整条腿 2000，拆成 3 段每段 667，这样一条腿的肉总量仍是 2000。",
+      "brokenVisual": {
+        "hideBones": [
+          "r_front_leg3__gib"
+        ]
+      }
+    },
+    "leg_bl_1_flesh": {
+      "index": 25,
+      "bones": [
+        "l_back_leg1"
+      ],
+      "armor": 4,
+      "partHp": 333,
+      "durability": 1.0,
+      "toMain": 1.0,
+      "onDestroyed": "BLEED",
+      "armorPenaltyFrom": "leg_bl_1",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "soft_target",
+        "leg_flesh"
+      ],
+      "_comment": "后左腿第 1 节肉。HD2 给整条腿 2000，拆成 3 段每段 667，这样一条腿的肉总量仍是 2000。",
+      "brokenVisual": {
+        "hideBones": [
+          "l_back_leg1__gib"
+        ],
+        "showBones": [
+          "l_back_leg1__gib"
+        ]
+      }
+    },
+    "leg_bl_2_flesh": {
+      "index": 26,
+      "bones": [
+        "l_back_leg2"
+      ],
+      "armor": 4,
+      "partHp": 333,
+      "durability": 1.0,
+      "toMain": 1.0,
+      "onDestroyed": "BLEED",
+      "armorPenaltyFrom": "leg_bl_2",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "soft_target",
+        "leg_flesh"
+      ],
+      "_comment": "后左腿第 2 节肉。HD2 给整条腿 2000，拆成 3 段每段 667，这样一条腿的肉总量仍是 2000。",
+      "brokenVisual": {
+        "hideBones": [
+          "l_back_leg2__gib"
+        ]
+      }
+    },
+    "leg_bl_3_flesh": {
+      "index": 27,
+      "bones": [
+        "l_back_leg3"
+      ],
+      "armor": 4,
+      "partHp": 333,
+      "durability": 1.0,
+      "toMain": 1.0,
+      "onDestroyed": "BLEED",
+      "armorPenaltyFrom": "leg_bl_3",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "soft_target",
+        "leg_flesh"
+      ],
+      "_comment": "后左腿第 3 节肉。HD2 给整条腿 2000，拆成 3 段每段 667，这样一条腿的肉总量仍是 2000。",
+      "brokenVisual": {
+        "hideBones": [
+          "l_back_leg3__gib"
+        ]
+      }
+    },
+    "leg_br_1_flesh": {
+      "index": 28,
+      "bones": [
+        "r_back_leg1"
+      ],
+      "armor": 4,
+      "partHp": 333,
+      "durability": 1.0,
+      "toMain": 1.0,
+      "onDestroyed": "BLEED",
+      "armorPenaltyFrom": "leg_br_1",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "soft_target",
+        "leg_flesh"
+      ],
+      "_comment": "后右腿第 1 节肉。HD2 给整条腿 2000，拆成 3 段每段 667，这样一条腿的肉总量仍是 2000。",
+      "brokenVisual": {
+        "hideBones": [
+          "r_back_leg1__gib"
+        ],
+        "showBones": [
+          "r_back_leg1__gib"
+        ]
+      }
+    },
+    "leg_br_2_flesh": {
+      "index": 29,
+      "bones": [
+        "r_back_leg2"
+      ],
+      "armor": 4,
+      "partHp": 333,
+      "durability": 1.0,
+      "toMain": 1.0,
+      "onDestroyed": "BLEED",
+      "armorPenaltyFrom": "leg_br_2",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "soft_target",
+        "leg_flesh"
+      ],
+      "_comment": "后右腿第 2 节肉。HD2 给整条腿 2000，拆成 3 段每段 667，这样一条腿的肉总量仍是 2000。",
+      "brokenVisual": {
+        "hideBones": [
+          "r_back_leg2__gib"
+        ]
+      }
+    },
+    "leg_br_3_flesh": {
+      "index": 30,
+      "bones": [
+        "r_back_leg3"
+      ],
+      "armor": 4,
+      "partHp": 333,
+      "durability": 1.0,
+      "toMain": 1.0,
+      "onDestroyed": "BLEED",
+      "armorPenaltyFrom": "leg_br_3",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "soft_target",
+        "leg_flesh"
+      ],
+      "_comment": "后右腿第 3 节肉。HD2 给整条腿 2000，拆成 3 段每段 667，这样一条腿的肉总量仍是 2000。",
+      "brokenVisual": {
+        "hideBones": [
+          "r_back_leg3__gib"
+        ]
+      }
+    },
+    "sac_upper": {
+      "index": 31,
+      "bones": [
+        "upper_butt_entrails1_1",
+        "upper_butt_entrails1_2_ncl1_1",
+        "lower_butt_entrails1_1"
+      ],
+      "armor": 0,
+      "partHp": 750,
+      "durability": 1.0,
+      "explosionResistance": 0.5,
+      "toMain": 1.0,
+      "onDestroyed": "DISABLE_BILE",
+      "tags": [
+        "weak_point",
+        "soft_target",
+        "bile_sac"
+      ],
+      "brokenVisual": {
+        "hideBones": [
+          "upper_butt_entrails1_1",
+          "upper_butt_entrails1_2_ncl1_1",
+          "lower_butt_entrails1_1"
+        ],
+        "showBones": [
+          "spine_lower_2__rupture"
+        ]
+      }
+    },
+    "leg_bl_4": {
+      "index": 32,
+      "bones": [],
+      "armor": 4,
+      "partHp": 500,
+      "durability": 1.0,
+      "toMain": 1.0,
+      "onDestroyed": "SLOW_MOVEMENT",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "rear_leg"
+      ],
+      "_comment": "leg_bl 第 4 节甲。数值照抄 1 段 —— 与 1/2/3 节同属一条腿，只是 geo 里没有对应的骨骼（GMA 只有 leg1/2/3），所以是纯体积部位。"
+    },
+    "leg_bl_4_flesh": {
+      "index": 33,
+      "bones": [],
+      "armor": 4,
+      "partHp": 333,
+      "durability": 1.0,
+      "toMain": 1.0,
+      "onDestroyed": "BLEED",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "soft_target",
+        "leg_flesh"
+      ],
+      "_comment": "leg_bl 第 4 节肉。数值照抄 1 段；箱子与同节甲完全重叠。",
+      "armorPenaltyFrom": "leg_bl_4"
+    },
+    "leg_bl_5": {
+      "index": 34,
+      "bones": [],
+      "armor": 4,
+      "partHp": 500,
+      "durability": 1.0,
+      "toMain": 1.0,
+      "onDestroyed": "SLOW_MOVEMENT",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "rear_leg"
+      ],
+      "_comment": "leg_bl 第 5 节甲。数值照抄 1 段 —— 与 1/2/3 节同属一条腿，只是 geo 里没有对应的骨骼（GMA 只有 leg1/2/3），所以是纯体积部位。"
+    },
+    "leg_bl_5_flesh": {
+      "index": 35,
+      "bones": [],
+      "armor": 4,
+      "partHp": 333,
+      "durability": 1.0,
+      "toMain": 1.0,
+      "onDestroyed": "BLEED",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "soft_target",
+        "leg_flesh"
+      ],
+      "_comment": "leg_bl 第 5 节肉。数值照抄 1 段；箱子与同节甲完全重叠。",
+      "armorPenaltyFrom": "leg_bl_5"
+    },
+    "leg_bl_6": {
+      "index": 36,
+      "bones": [],
+      "armor": 4,
+      "partHp": 500,
+      "durability": 1.0,
+      "toMain": 1.0,
+      "onDestroyed": "SLOW_MOVEMENT",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "rear_leg"
+      ],
+      "_comment": "leg_bl 第 6 节甲。数值照抄 1 段 —— 与 1/2/3 节同属一条腿，只是 geo 里没有对应的骨骼（GMA 只有 leg1/2/3），所以是纯体积部位。"
+    },
+    "leg_bl_6_flesh": {
+      "index": 37,
+      "bones": [],
+      "armor": 4,
+      "partHp": 333,
+      "durability": 1.0,
+      "toMain": 1.0,
+      "onDestroyed": "BLEED",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "soft_target",
+        "leg_flesh"
+      ],
+      "_comment": "leg_bl 第 6 节肉。数值照抄 1 段；箱子与同节甲完全重叠。",
+      "armorPenaltyFrom": "leg_bl_6"
+    },
+    "underside_2": {
+      "index": 38,
+      "bones": [],
+      "armor": 2,
+      "partHp": 4000,
+      "durability": 0.8,
+      "toMain": 0.6,
+      "onDestroyed": "KILL_ENTITY",
+      "tags": [
+        "weak_point",
+        "soft_target",
+        "belly"
+      ],
+      "hpGroup": "underside",
+      "explosionResistance": 0,
+      "damageMultiplier": 1.0
+    },
+    "leg_br_4": {
+      "index": 39,
+      "bones": [],
+      "armor": 4,
+      "partHp": 500,
+      "durability": 1.0,
+      "toMain": 1.0,
+      "onDestroyed": "SLOW_MOVEMENT",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "rear_leg"
+      ],
+      "_comment": "leg_br 第 4 节甲。数值照抄 1 段 —— 与 1/2/3 节同属一条腿，只是 geo 里没有对应的骨骼（GMA 只有 leg1/2/3），所以是纯体积部位。"
+    },
+    "leg_br_4_flesh": {
+      "index": 40,
+      "bones": [],
+      "armor": 4,
+      "partHp": 333,
+      "durability": 1.0,
+      "toMain": 1.0,
+      "onDestroyed": "BLEED",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "soft_target",
+        "leg_flesh"
+      ],
+      "_comment": "leg_br 第 4 节肉。数值照抄 1 段；箱子与同节甲完全重叠。",
+      "armorPenaltyFrom": "leg_br_4"
+    },
+    "leg_br_5": {
+      "index": 41,
+      "bones": [],
+      "armor": 4,
+      "partHp": 500,
+      "durability": 1.0,
+      "toMain": 1.0,
+      "onDestroyed": "SLOW_MOVEMENT",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "rear_leg"
+      ],
+      "_comment": "leg_br 第 5 节甲。数值照抄 1 段 —— 与 1/2/3 节同属一条腿，只是 geo 里没有对应的骨骼（GMA 只有 leg1/2/3），所以是纯体积部位。"
+    },
+    "leg_br_5_flesh": {
+      "index": 42,
+      "bones": [],
+      "armor": 4,
+      "partHp": 333,
+      "durability": 1.0,
+      "toMain": 1.0,
+      "onDestroyed": "BLEED",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "soft_target",
+        "leg_flesh"
+      ],
+      "_comment": "leg_br 第 5 节肉。数值照抄 1 段；箱子与同节甲完全重叠。",
+      "armorPenaltyFrom": "leg_br_5"
+    },
+    "leg_br_6": {
+      "index": 43,
+      "bones": [],
+      "armor": 4,
+      "partHp": 500,
+      "durability": 1.0,
+      "toMain": 1.0,
+      "onDestroyed": "SLOW_MOVEMENT",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "rear_leg"
+      ],
+      "_comment": "leg_br 第 6 节甲。数值照抄 1 段 —— 与 1/2/3 节同属一条腿，只是 geo 里没有对应的骨骼（GMA 只有 leg1/2/3），所以是纯体积部位。"
+    },
+    "leg_br_6_flesh": {
+      "index": 44,
+      "bones": [],
+      "armor": 4,
+      "partHp": 333,
+      "durability": 1.0,
+      "toMain": 1.0,
+      "onDestroyed": "BLEED",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "soft_target",
+        "leg_flesh"
+      ],
+      "_comment": "leg_br 第 6 节肉。数值照抄 1 段；箱子与同节甲完全重叠。",
+      "armorPenaltyFrom": "leg_br_6"
+    },
+    "leg_fl_4": {
+      "index": 45,
+      "bones": [],
+      "armor": 4,
+      "partHp": 500,
+      "durability": 1.0,
+      "toMain": 1.0,
+      "onDestroyed": "SLOW_MOVEMENT",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "front_leg"
+      ],
+      "_comment": "leg_fl 第 4 节甲。数值照抄 1 段 —— 与 1/2/3 节同属一条腿，只是 geo 里没有对应的骨骼（GMA 只有 leg1/2/3），所以是纯体积部位。"
+    },
+    "leg_fl_4_flesh": {
+      "index": 46,
+      "bones": [],
+      "armor": 4,
+      "partHp": 333,
+      "durability": 1.0,
+      "toMain": 1.0,
+      "onDestroyed": "BLEED",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "soft_target",
+        "leg_flesh"
+      ],
+      "_comment": "leg_fl 第 4 节肉。数值照抄 1 段；箱子与同节甲完全重叠。",
+      "armorPenaltyFrom": "leg_fl_4"
+    },
+    "leg_fl_5": {
+      "index": 47,
+      "bones": [],
+      "armor": 4,
+      "partHp": 500,
+      "durability": 1.0,
+      "toMain": 1.0,
+      "onDestroyed": "SLOW_MOVEMENT",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "front_leg"
+      ],
+      "_comment": "leg_fl 第 5 节甲。数值照抄 1 段 —— 与 1/2/3 节同属一条腿，只是 geo 里没有对应的骨骼（GMA 只有 leg1/2/3），所以是纯体积部位。"
+    },
+    "leg_fl_5_flesh": {
+      "index": 48,
+      "bones": [],
+      "armor": 4,
+      "partHp": 333,
+      "durability": 1.0,
+      "toMain": 1.0,
+      "onDestroyed": "BLEED",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "soft_target",
+        "leg_flesh"
+      ],
+      "_comment": "leg_fl 第 5 节肉。数值照抄 1 段；箱子与同节甲完全重叠。",
+      "armorPenaltyFrom": "leg_fl_5"
+    },
+    "leg_fl_6": {
+      "index": 49,
+      "bones": [],
+      "armor": 4,
+      "partHp": 500,
+      "durability": 1.0,
+      "toMain": 1.0,
+      "onDestroyed": "SLOW_MOVEMENT",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "front_leg"
+      ],
+      "_comment": "leg_fl 第 6 节甲。数值照抄 1 段 —— 与 1/2/3 节同属一条腿，只是 geo 里没有对应的骨骼（GMA 只有 leg1/2/3），所以是纯体积部位。"
+    },
+    "leg_fl_6_flesh": {
+      "index": 50,
+      "bones": [],
+      "armor": 4,
+      "partHp": 333,
+      "durability": 1.0,
+      "toMain": 1.0,
+      "onDestroyed": "BLEED",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "soft_target",
+        "leg_flesh"
+      ],
+      "_comment": "leg_fl 第 6 节肉。数值照抄 1 段；箱子与同节甲完全重叠。",
+      "armorPenaltyFrom": "leg_fl_6"
+    },
+    "leg_fr_4": {
+      "index": 51,
+      "bones": [],
+      "armor": 4,
+      "partHp": 500,
+      "durability": 1.0,
+      "toMain": 1.0,
+      "onDestroyed": "SLOW_MOVEMENT",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "front_leg"
+      ],
+      "_comment": "leg_fr 第 4 节甲。数值照抄 1 段 —— 与 1/2/3 节同属一条腿，只是 geo 里没有对应的骨骼（GMA 只有 leg1/2/3），所以是纯体积部位。"
+    },
+    "leg_fr_4_flesh": {
+      "index": 52,
+      "bones": [],
+      "armor": 4,
+      "partHp": 333,
+      "durability": 1.0,
+      "toMain": 1.0,
+      "onDestroyed": "BLEED",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "soft_target",
+        "leg_flesh"
+      ],
+      "_comment": "leg_fr 第 4 节肉。数值照抄 1 段；箱子与同节甲完全重叠。",
+      "armorPenaltyFrom": "leg_fr_4"
+    },
+    "leg_fr_5": {
+      "index": 53,
+      "bones": [],
+      "armor": 4,
+      "partHp": 500,
+      "durability": 1.0,
+      "toMain": 1.0,
+      "onDestroyed": "SLOW_MOVEMENT",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "front_leg"
+      ],
+      "_comment": "leg_fr 第 5 节甲。数值照抄 1 段 —— 与 1/2/3 节同属一条腿，只是 geo 里没有对应的骨骼（GMA 只有 leg1/2/3），所以是纯体积部位。"
+    },
+    "leg_fr_5_flesh": {
+      "index": 54,
+      "bones": [],
+      "armor": 4,
+      "partHp": 333,
+      "durability": 1.0,
+      "toMain": 1.0,
+      "onDestroyed": "BLEED",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "soft_target",
+        "leg_flesh"
+      ],
+      "_comment": "leg_fr 第 5 节肉。数值照抄 1 段；箱子与同节甲完全重叠。",
+      "armorPenaltyFrom": "leg_fr_5"
+    },
+    "leg_fr_6": {
+      "index": 55,
+      "bones": [],
+      "armor": 4,
+      "partHp": 500,
+      "durability": 1.0,
+      "toMain": 1.0,
+      "onDestroyed": "SLOW_MOVEMENT",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "front_leg"
+      ],
+      "_comment": "leg_fr 第 6 节甲。数值照抄 1 段 —— 与 1/2/3 节同属一条腿，只是 geo 里没有对应的骨骼（GMA 只有 leg1/2/3），所以是纯体积部位。"
+    },
+    "leg_fr_6_flesh": {
+      "index": 56,
+      "bones": [],
+      "armor": 4,
+      "partHp": 333,
+      "durability": 1.0,
+      "toMain": 1.0,
+      "onDestroyed": "BLEED",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "soft_target",
+        "leg_flesh"
+      ],
+      "_comment": "leg_fr 第 6 节肉。数值照抄 1 段；箱子与同节甲完全重叠。",
+      "armorPenaltyFrom": "leg_fr_6"
+    },
+    "sac_lower": {
+      "index": 57,
+      "bones": [
+        "posterior_sac",
+        "upper_butt_entrails1_3",
+        "upper_butt_entrails1_2"
+      ],
+      "armor": 0,
+      "partHp": 750,
+      "durability": 1.0,
+      "explosionResistance": 0.5,
+      "toMain": 1.0,
+      "onDestroyed": "DISABLE_BILE",
+      "tags": [
+        "weak_point",
+        "soft_target",
+        "bile_sac"
+      ],
+      "brokenVisual": {
+        "hideBones": [
+          "posterior_sac",
+          "upper_butt_entrails1_3",
+          "upper_butt_entrails1_2"
+        ],
+        "showBones": [
+          "spine_lower_2__rupture_lower"
+        ]
+      }
+    },
+    "body": {
+      "index": 58,
+      "bones": [
+        "boss",
+        "spine_upper_1",
+        "spine_lower_1",
+        "spine_lower_2"
+      ],
+      "tags": [
+        "body",
+        "main_relay"
+      ],
+      "partHp": 0,
+      "armor": 4,
+      "durability": 1,
+      "explosionResistance": 0.5,
+      "toMain": 1,
+      "onDestroyed": "NONE",
+      "damageMultiplier": 1.0
+    }
+  },
+  "hitVolumes": {
+    "leg_fr_2": {
+      "min": [
+        0.5989,
+        2.48446,
+        -1.90206
+      ],
+      "max": [
+        2.07666,
+        4.8162,
+        -0.39175
+      ]
+    },
+    "leg_fr_1": {
+      "min": [
+        0.08925,
+        2.18568,
+        -0.83911
+      ],
+      "max": [
+        1.02789,
+        4.21999,
+        0.1632
+      ]
+    },
+    "leg_br_2": {
+      "min": [
+        0.62819,
+        2.43628,
+        0.82051
+      ],
+      "max": [
+        2.04534,
+        4.83948,
+        2.35833
+      ]
+    },
+    "leg_br_1": {
+      "min": [
+        0.06195,
+        2.17512,
+        0.18253
+      ],
+      "max": [
+        1.06694,
+        4.00138,
+        1.26218
+      ]
+    },
+    "leg_bl_2": {
+      "min": [
+        -2.04534,
+        2.43628,
+        0.82051
+      ],
+      "max": [
+        -0.62819,
+        4.83948,
+        2.35833
+      ]
+    },
+    "leg_bl_1": {
+      "min": [
+        -1.06694,
+        2.17512,
+        0.18253
+      ],
+      "max": [
+        -0.06195,
+        4.00138,
+        1.26218
+      ]
+    },
+    "leg_fl_2": {
+      "min": [
+        -2.06658,
+        2.48237,
+        -1.91535
+      ],
+      "max": [
+        -0.59922,
+        4.81112,
+        -0.38439
+      ]
+    },
+    "leg_fl_1": {
+      "min": [
+        -1.02931,
+        2.18403,
+        -0.83176
+      ],
+      "max": [
+        -0.0891,
+        4.22026,
+        0.16162
+      ]
+    },
+    "torso_armor": {
+      "min": [
+        -1.34384,
+        2.58294,
+        -1.27612
+      ],
+      "max": [
+        1.34384,
+        5.518,
+        2.583
+      ]
+    },
+    "sac_upper": {
+      "min": [
+        -0.54737,
+        2.12956,
+        0.997
+      ],
+      "max": [
+        0.54738,
+        3.613,
+        2.33518
+      ]
+    },
+    "underside": {
+      "min": [
+        -0.64536,
+        2.53012,
+        1.83888
+      ],
+      "max": [
+        0.64536,
+        3.59175,
+        3.05862
+      ]
+    },
+    "sac_lower": {
+      "min": [
+        -0.4905,
+        2.31546,
+        1.97167
+      ],
+      "max": [
+        0.4905,
+        3.2514,
+        2.8894
+      ]
+    },
+    "butt": {
+      "min": [
+        -0.528,
+        2.45517,
+        2.48825
+      ],
+      "max": [
+        0.528,
+        3.19925,
+        4.2105
+      ]
+    },
+    "body": {
+      "min": [
+        -0.96237,
+        2.71017,
+        -1.50612
+      ],
+      "max": [
+        0.96237,
+        4.853,
+        2.88925
+      ]
+    },
+    "head": {
+      "min": [
+        -0.64987,
+        3.63888,
+        -1.92237
+      ],
+      "max": [
+        0.64987,
+        5.27237,
+        -0.67637
+      ]
+    },
+    "claw_r": {
+      "min": [
+        0.07639,
+        2.56924,
+        -1.22292
+      ],
+      "max": [
+        0.52421,
+        4.10824,
+        -0.3968
+      ]
+    },
+    "claw_l": {
+      "min": [
+        -0.52421,
+        2.56924,
+        -1.22292
+      ],
+      "max": [
+        -0.07639,
+        4.10824,
+        -0.3968
+      ]
+    },
+    "leg_fl_3": {
+      "min": [
+        -2.71269,
+        2.61388,
+        -2.58144
+      ],
+      "max": [
+        -1.25995,
+        5.59175,
+        -1.26446
+      ]
+    },
+    "leg_fl_4": {
+      "min": [
+        -3.15402,
+        1.52516,
+        -3.0359
+      ],
+      "max": [
+        -2.06408,
+        2.57523,
+        -1.96408
+      ]
+    },
+    "leg_fl_5": {
+      "min": [
+        -3.27183,
+        0.84388,
+        -3.13745
+      ],
+      "max": [
+        -2.56793,
+        1.47113,
+        -2.44731
+      ]
+    },
+    "leg_fl_6": {
+      "min": [
+        -3.42256,
+        -0.76513,
+        -3.2794
+      ],
+      "max": [
+        -2.88789,
+        0.85579,
+        -2.75352
+      ]
+    },
+    "leg_fr_3": {
+      "min": [
+        1.25995,
+        2.61388,
+        -2.58144
+      ],
+      "max": [
+        2.71269,
+        5.59175,
+        -1.26446
+      ]
+    },
+    "leg_fr_4": {
+      "min": [
+        2.06408,
+        1.52516,
+        -3.0359
+      ],
+      "max": [
+        3.15402,
+        2.57523,
+        -1.96408
+      ]
+    },
+    "leg_fr_5": {
+      "min": [
+        2.56793,
+        0.84388,
+        -3.13745
+      ],
+      "max": [
+        3.27183,
+        1.47113,
+        -2.44731
+      ]
+    },
+    "leg_fr_6": {
+      "min": [
+        2.88789,
+        -0.76513,
+        -3.2794
+      ],
+      "max": [
+        3.42256,
+        0.85579,
+        -2.75352
+      ]
+    },
+    "leg_bl_3": {
+      "min": [
+        -2.67192,
+        2.61388,
+        1.61058
+      ],
+      "max": [
+        -1.32718,
+        5.59175,
+        3.029
+      ]
+    },
+    "leg_bl_4": {
+      "min": [
+        -3.08762,
+        1.52516,
+        2.42218
+      ],
+      "max": [
+        -2.01607,
+        2.57523,
+        3.52112
+      ]
+    },
+    "leg_bl_5": {
+      "min": [
+        -3.18223,
+        0.84388,
+        2.94336
+      ],
+      "max": [
+        -2.49387,
+        1.47113,
+        3.65613
+      ]
+    },
+    "leg_bl_6": {
+      "min": [
+        -3.27495,
+        -0.72816,
+        3.27671
+      ],
+      "max": [
+        -2.7952,
+        0.85579,
+        3.89149
+      ]
+    },
+    "leg_br_3": {
+      "min": [
+        1.32718,
+        2.61388,
+        1.61058
+      ],
+      "max": [
+        2.67192,
+        5.59175,
+        3.029
+      ]
+    },
+    "leg_br_4": {
+      "min": [
+        2.01607,
+        1.52516,
+        2.42218
+      ],
+      "max": [
+        3.08762,
+        2.57523,
+        3.52112
+      ]
+    },
+    "leg_br_5": {
+      "min": [
+        2.49387,
+        0.84388,
+        2.94336
+      ],
+      "max": [
+        3.18223,
+        1.47113,
+        3.65613
+      ]
+    },
+    "leg_br_6": {
+      "min": [
+        2.7952,
+        -0.72816,
+        3.27671
+      ],
+      "max": [
+        3.27495,
+        0.85579,
+        3.89149
+      ]
+    },
+    "underside_2": {
+      "min": [
+        -0.528,
+        2.45517,
+        2.48825
+      ],
+      "max": [
+        0.528,
+        3.19925,
+        4.2105
+      ]
+    },
+    "core": {
+      "min": [
+        -0.96237,
+        2.71017,
+        -1.50612
+      ],
+      "max": [
+        0.96237,
+        4.853,
+        2.88925
+      ]
+    },
+    "leg_fl_1_flesh": {
+      "min": [
+        -1.02931,
+        2.18403,
+        -0.83176
+      ],
+      "max": [
+        -0.0891,
+        4.22026,
+        0.16162
+      ]
+    },
+    "leg_fl_2_flesh": {
+      "min": [
+        -2.06658,
+        2.48237,
+        -1.91535
+      ],
+      "max": [
+        -0.59922,
+        4.81112,
+        -0.38439
+      ]
+    },
+    "leg_fl_3_flesh": {
+      "min": [
+        -2.71269,
+        2.61388,
+        -2.58144
+      ],
+      "max": [
+        -1.25995,
+        5.59175,
+        -1.26446
+      ]
+    },
+    "leg_fr_1_flesh": {
+      "min": [
+        0.08925,
+        2.18568,
+        -0.83911
+      ],
+      "max": [
+        1.02789,
+        4.21999,
+        0.1632
+      ]
+    },
+    "leg_fr_2_flesh": {
+      "min": [
+        0.5989,
+        2.48446,
+        -1.90206
+      ],
+      "max": [
+        2.07666,
+        4.8162,
+        -0.39175
+      ]
+    },
+    "leg_fr_3_flesh": {
+      "min": [
+        1.25995,
+        2.61388,
+        -2.58144
+      ],
+      "max": [
+        2.71269,
+        5.59175,
+        -1.26446
+      ]
+    },
+    "leg_bl_1_flesh": {
+      "min": [
+        -1.06694,
+        2.17512,
+        0.18253
+      ],
+      "max": [
+        -0.06195,
+        4.00138,
+        1.26218
+      ]
+    },
+    "leg_bl_2_flesh": {
+      "min": [
+        -2.04534,
+        2.43628,
+        0.82051
+      ],
+      "max": [
+        -0.62819,
+        4.83948,
+        2.35833
+      ]
+    },
+    "leg_bl_3_flesh": {
+      "min": [
+        -2.67192,
+        2.61388,
+        1.61058
+      ],
+      "max": [
+        -1.32718,
+        5.59175,
+        3.029
+      ]
+    },
+    "leg_br_1_flesh": {
+      "min": [
+        0.06195,
+        2.17512,
+        0.18253
+      ],
+      "max": [
+        1.06694,
+        4.00138,
+        1.26218
+      ]
+    },
+    "leg_br_2_flesh": {
+      "min": [
+        0.62819,
+        2.43628,
+        0.82051
+      ],
+      "max": [
+        2.04534,
+        4.83948,
+        2.35833
+      ]
+    },
+    "leg_br_3_flesh": {
+      "min": [
+        1.32718,
+        2.61388,
+        1.61058
+      ],
+      "max": [
+        2.67192,
+        5.59175,
+        3.029
+      ]
+    },
+    "leg_bl_4_flesh": {
+      "min": [
+        -3.08762,
+        1.52516,
+        2.42218
+      ],
+      "max": [
+        -2.01607,
+        2.57523,
+        3.52112
+      ]
+    },
+    "leg_bl_5_flesh": {
+      "min": [
+        -3.18223,
+        0.84388,
+        2.94336
+      ],
+      "max": [
+        -2.49387,
+        1.47113,
+        3.65613
+      ]
+    },
+    "leg_bl_6_flesh": {
+      "min": [
+        -3.27495,
+        -0.72816,
+        3.27671
+      ],
+      "max": [
+        -2.7952,
+        0.85579,
+        3.89149
+      ]
+    },
+    "leg_br_4_flesh": {
+      "min": [
+        2.01607,
+        1.52516,
+        2.42218
+      ],
+      "max": [
+        3.08762,
+        2.57523,
+        3.52112
+      ]
+    },
+    "leg_br_5_flesh": {
+      "min": [
+        2.49387,
+        0.84388,
+        2.94336
+      ],
+      "max": [
+        3.18223,
+        1.47113,
+        3.65613
+      ]
+    },
+    "leg_br_6_flesh": {
+      "min": [
+        2.7952,
+        -0.72816,
+        3.27671
+      ],
+      "max": [
+        3.27495,
+        0.85579,
+        3.89149
+      ]
+    },
+    "leg_fl_4_flesh": {
+      "min": [
+        -3.15402,
+        1.52516,
+        -3.0359
+      ],
+      "max": [
+        -2.06408,
+        2.57523,
+        -1.96408
+      ]
+    },
+    "leg_fl_5_flesh": {
+      "min": [
+        -3.27183,
+        0.84388,
+        -3.13745
+      ],
+      "max": [
+        -2.56793,
+        1.47113,
+        -2.44731
+      ]
+    },
+    "leg_fl_6_flesh": {
+      "min": [
+        -3.42256,
+        -0.76513,
+        -3.2794
+      ],
+      "max": [
+        -2.88789,
+        0.85579,
+        -2.75352
+      ]
+    },
+    "leg_fr_4_flesh": {
+      "min": [
+        2.06408,
+        1.52516,
+        -3.0359
+      ],
+      "max": [
+        3.15402,
+        2.57523,
+        -1.96408
+      ]
+    },
+    "leg_fr_5_flesh": {
+      "min": [
+        2.56793,
+        0.84388,
+        -3.13745
+      ],
+      "max": [
+        3.27183,
+        1.47113,
+        -2.44731
+      ]
+    },
+    "leg_fr_6_flesh": {
+      "min": [
+        2.88789,
+        -0.76513,
+        -3.2794
+      ],
+      "max": [
+        3.42256,
+        0.85579,
+        -2.75352
+      ]
+    }
+  },
+  "_hitVolumesComment": "conservative refined poly_mesh bounds in model-local blocks."
+}

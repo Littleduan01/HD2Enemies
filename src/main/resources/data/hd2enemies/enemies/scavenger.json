@@ -1,0 +1,422 @@
+{
+  "speciesId": "hd2enemies:scavenger",
+  "displayName": "Terminid Scavenger",
+  "spawnCost": 1,
+  "compositionWeight": 1.0,
+  "minDifficulty": 1,
+  "maxDifficulty": -1,
+  "minPerGroup": 0,
+  "maxPerGroup": 16,
+  "role": "LIGHT",
+  "tags": [
+    "organic",
+    "swarm"
+  ],
+  "_comment": "⚠️ POC - NEEDS HD2 VERIFICATION. Terminid Scavenger (LIGHT). Part HP / armour are plausible HD2-scale values, NOT transcribed from the wiki the way Warrior's were; treat every number here as a placeholder to be replaced. BONES AND hitVolumes ARE GENERATED FROM THE REAL RIG (patch_enemy_defs.py + export_terminid_geo.py), not hand-written. Regenerate them with that script if the mesh changes - a hit volume that does not match the mesh means shots pass through the gap between two bones and hit nothing. This file has no head_armor part: a Scavenger's skull is bare. It also has no enrage* fields - a species that omits them simply has no frenzy. It is the intended primary reinforcement caller, hence reinforcementCallerWeight 2.0. Overridable at runtime from config/hd2enemies/enemies/scavenger.json.",
+  "hitTransform": {
+    "mirrorX": 1.0,
+    "mirrorZ": 1.0,
+    "yawOffsetDeg": 0.0,
+    "scale": 1.8
+  },
+  "global": {
+    "maxHealth": 60,
+    "staggerThreshold": 48,
+    "gibOverkillFactor": 1.0,
+    "reinforcementCallerWeight": 2.0,
+    "movementPenalty": [
+      {
+        "brokenAtLeast": 1,
+        "multiplier": 0.85
+      },
+      {
+        "brokenAtLeast": 2,
+        "multiplier": 0.6
+      }
+    ]
+  },
+  "parts": {
+    "head": {
+      "index": 0,
+      "bones": [
+        "head",
+        "lower_jaw",
+        "upper_jaw"
+      ],
+      "armor": 0,
+      "partHp": 20,
+      "durability": 0.0,
+      "toMain": 1.0,
+      "onDestroyed": "KILL_ENTITY",
+      "tags": [
+        "limb",
+        "weak_point",
+        "fatal"
+      ]
+    },
+    "body": {
+      "index": 1,
+      "bones": [
+        "boss",
+        "hip",
+        "tail_01",
+        "tail_02",
+        "tail_03",
+        "tail_04",
+        "sack_01",
+        "sack_02",
+        "sack_03",
+        "sack_04",
+        "butt",
+        "l_tail_extension_1",
+        "r_tail_extension_1"
+      ],
+      "armor": 0,
+      "partHp": 60,
+      "durability": 0.0,
+      "toMain": 1.0,
+      "onDestroyed": "NONE",
+      "tags": [
+        "core"
+      ]
+    },
+    "claw_left": {
+      "index": 2,
+      "bones": [
+        "l_shoulder",
+        "l_elbow",
+        "l_wrist",
+        "l_thumb"
+      ],
+      "armor": 0,
+      "partHp": 30,
+      "durability": 0.0,
+      "toMain": 0.3,
+      "onDestroyed": "DISABLE_ATTACK_LEFT",
+      "tags": [
+        "limb",
+        "attack_limb",
+        "side_left"
+      ],
+      "brokenVisual": {
+        "hideBones": [
+          "l_shoulder"
+        ]
+      }
+    },
+    "claw_right": {
+      "index": 3,
+      "bones": [
+        "r_shoulder",
+        "r_elbow",
+        "r_wrist",
+        "r_thumb"
+      ],
+      "armor": 0,
+      "partHp": 30,
+      "durability": 0.0,
+      "toMain": 0.3,
+      "onDestroyed": "DISABLE_ATTACK_RIGHT",
+      "tags": [
+        "limb",
+        "attack_limb",
+        "side_right"
+      ],
+      "brokenVisual": {
+        "hideBones": [
+          "r_shoulder"
+        ]
+      }
+    },
+    "leg_fl": {
+      "index": 4,
+      "bones": [
+        "l_foreleg_shoulder",
+        "l_foreleg_elbow",
+        "l_foreleg_wrist"
+      ],
+      "armor": 0,
+      "partHp": 30,
+      "durability": 0.0,
+      "toMain": 0.3,
+      "onDestroyed": "SLOW_MOVEMENT",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "front_leg"
+      ],
+      "brokenVisual": {
+        "hideBones": [
+          "l_foreleg_shoulder"
+        ]
+      }
+    },
+    "leg_fr": {
+      "index": 5,
+      "bones": [
+        "r_foreleg_shoulder",
+        "r_foreleg_elbow",
+        "r_foreleg_wrist"
+      ],
+      "armor": 0,
+      "partHp": 30,
+      "durability": 0.0,
+      "toMain": 0.3,
+      "onDestroyed": "SLOW_MOVEMENT",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "front_leg"
+      ],
+      "brokenVisual": {
+        "hideBones": [
+          "r_foreleg_shoulder"
+        ]
+      }
+    },
+    "leg_rl": {
+      "index": 6,
+      "bones": [
+        "l_hindleg_shoulder",
+        "l_hindleg_eblow",
+        "l_hindleg_wrist"
+      ],
+      "armor": 0,
+      "partHp": 30,
+      "durability": 0.0,
+      "toMain": 0.3,
+      "onDestroyed": "SLOW_MOVEMENT",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "rear_leg"
+      ],
+      "brokenVisual": {
+        "hideBones": [
+          "l_hindleg_shoulder"
+        ]
+      }
+    },
+    "leg_rr": {
+      "index": 7,
+      "bones": [
+        "r_hindleg_shoulder",
+        "r_hindleg_eblow",
+        "r_hindleg_wrist"
+      ],
+      "armor": 0,
+      "partHp": 30,
+      "durability": 0.0,
+      "toMain": 0.3,
+      "onDestroyed": "SLOW_MOVEMENT",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "rear_leg"
+      ],
+      "brokenVisual": {
+        "hideBones": [
+          "r_hindleg_shoulder"
+        ]
+      }
+    }
+  },
+  "hitVolumes": {
+    "body": {
+      "min": [
+        -0.24671,
+        0.21591,
+        -0.23466
+      ],
+      "max": [
+        0.24671,
+        0.65737,
+        0.72737
+      ]
+    },
+    "head": {
+      "min": [
+        -0.15205,
+        0.22874,
+        -0.38476
+      ],
+      "max": [
+        0.15205,
+        0.50422,
+        -0.12214
+      ]
+    },
+    "claw_right": {
+      "min": [
+        0.0135,
+        0.03366,
+        -0.45717
+      ],
+      "max": [
+        0.16675,
+        0.31116,
+        -0.0628
+      ]
+    },
+    "claw_left": {
+      "min": [
+        -0.16675,
+        0.03366,
+        -0.45717
+      ],
+      "max": [
+        -0.0135,
+        0.31116,
+        -0.0628
+      ]
+    },
+    "leg_fr": {
+      "min": [
+        0.03453,
+        -0.02487,
+        -0.3156
+      ],
+      "max": [
+        0.32425,
+        0.36693,
+        0.01052
+      ]
+    },
+    "leg_fl": {
+      "min": [
+        -0.32425,
+        -0.02487,
+        -0.3156
+      ],
+      "max": [
+        -0.03453,
+        0.36693,
+        0.01052
+      ]
+    },
+    "leg_rr": {
+      "min": [
+        0.04737,
+        -0.0305,
+        -0.00312
+      ],
+      "max": [
+        0.31978,
+        0.36818,
+        0.34851
+      ]
+    },
+    "leg_rl": {
+      "min": [
+        -0.31978,
+        -0.0305,
+        -0.00312
+      ],
+      "max": [
+        -0.04737,
+        0.36818,
+        0.34851
+      ]
+    }
+  },
+  "hitVolumesCrawl": {
+    "body": {
+      "min": [
+        -0.24713,
+        -0.01384,
+        -0.23147
+      ],
+      "max": [
+        0.24624,
+        0.41718,
+        0.73631
+      ]
+    },
+    "head": {
+      "min": [
+        -0.1526,
+        0.01128,
+        -0.38563
+      ],
+      "max": [
+        0.15148,
+        0.29447,
+        -0.12635
+      ]
+    },
+    "claw_right": {
+      "min": [
+        0.01175,
+        -0.018,
+        -0.4548
+      ],
+      "max": [
+        0.22852,
+        0.23588,
+        -0.06913
+      ]
+    },
+    "claw_left": {
+      "min": [
+        -0.22705,
+        -0.018,
+        -0.45484
+      ],
+      "max": [
+        -0.01035,
+        0.23572,
+        -0.06929
+      ]
+    },
+    "leg_fr": {
+      "min": [
+        0.04477,
+        -0.018,
+        -0.34961
+      ],
+      "max": [
+        0.42291,
+        0.31802,
+        0.0069
+      ]
+    },
+    "leg_fl": {
+      "min": [
+        -0.4229,
+        -0.018,
+        -0.34961
+      ],
+      "max": [
+        -0.0438,
+        0.31775,
+        0.00703
+      ]
+    },
+    "leg_rr": {
+      "min": [
+        0.0483,
+        -0.01727,
+        -0.00383
+      ],
+      "max": [
+        0.39028,
+        0.29021,
+        0.43409
+      ]
+    },
+    "leg_rl": {
+      "min": [
+        -0.39027,
+        -0.01727,
+        -0.00386
+      ],
+      "max": [
+        -0.04688,
+        0.28992,
+        0.4341
+      ]
+    }
+  },
+  "_hitVolumesCrawlComment": "Baked from the crawl/crawl_front collapse pose by gen_collapse_poses.py. The shipped hitVolumes describe the BIND pose only and the resolver applies no bone transform, so while the creature is collapsed these are the ones that match what the player sees. Regenerate both together or not at all.",
+  "_hitVolumesComment": "refined detail scavenger bounds in model-local blocks."
+}

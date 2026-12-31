@@ -1,0 +1,470 @@
+{
+  "speciesId": "hd2enemies:warrior",
+  "displayName": "Terminid Warrior",
+  "spawnCost": 3,
+  "compositionWeight": 0.75,
+  "minDifficulty": 1,
+  "maxDifficulty": -1,
+  "minPerGroup": 0,
+  "maxPerGroup": 10,
+  "role": "MEDIUM",
+  "tags": [
+    "organic",
+    "frontline"
+  ],
+  "_comment": "Terminid Warrior - E schema. speciesId is the stable id that ties this file to the entity type and to the group/reinforcement composition; it must never be derived from a class name. Part keys are lowercase stable ids, not enum constants, and each part carries its own local 'index' - that index is what travels over the wire as a bit in the broken mask, so DO NOT renumber an existing part (a live creature's missing limb is a bit, not a name). VALUES ARE HD2 1:1 (helldivers.wiki.gg/wiki/Warrior): Main 250, Head 110/AV1, Claw 75/AV1 x2, Leg 75/AV1 x4. BODY AV2 is a design override (the wiki says AV1 for every part) and head.armorPenaltyFrom reproduces the old hardcoded 'head plate destroyed -> head AV -1' rule. brokenVisual.hideBones drops the _1 link because children are only reached through their parent, so removing _1 takes the whole limb; hiding _2 instead left the upper leg behind and read as 'barely anything happened'. The left/right naming matches what the player sees: l_* bones appear on the player's LEFT when facing the creature (verified 2026-09-16 by per-leg highlight rendering in the front view, and confirmed in game - shooting the on-screen left leg reports leg_fl). An earlier note here claimed l_* appeared on the player's RIGHT; that was wrong and led to several rounds of chasing a left/right swap that did not exist. enrage* and movementPenalty are species extensions - a species that omits them simply has no enrage and no leg penalty. staggerThreshold is 200 rather than HD2's stagger-force 20 because the test runs on raw DAMAGE and D rescaled weapon damage to HD2 values (~5x the old gunpack numbers). Overridable at runtime from config/hd2enemies/enemies/warrior.json.",
+  "hitTransform": {
+    "mirrorX": 1.0,
+    "mirrorZ": 1.0,
+    "yawOffsetDeg": 0.0,
+    "scale": 1.5
+  },
+  "global": {
+    "maxHealth": 250,
+    "staggerThreshold": 200,
+    "gibOverkillFactor": 1.0,
+    "reinforcementCallerWeight": 1.0,
+    "enrageChance": 0.5,
+    "enrageHealth": 50,
+    "enrageTicks": 30,
+    "movementPenalty": [
+      {
+        "brokenAtLeast": 1,
+        "multiplier": 0.8
+      },
+      {
+        "brokenAtLeast": 2,
+        "multiplier": 0.55
+      }
+    ]
+  },
+  "parts": {
+    "head": {
+      "index": 0,
+      "bones": [
+        "head",
+        "neck",
+        "mouth",
+        "big_jaw",
+        "jaw_upper_1",
+        "jaw_lower_1",
+        "l_mandible_1",
+        "l_mandible_2",
+        "r_mandible_1",
+        "r_mandible_2",
+        "head_plate"
+      ],
+      "armor": 1,
+      "partHp": 110,
+      "durability": 0.2,
+      "toMain": 1.0,
+      "onDestroyed": "KILL_ENTITY",
+      "tags": [
+        "limb",
+        "weak_point",
+        "fatal"
+      ],
+      "_comment": "AV2 is the pre-existing design override (the wiki says AV1 for every part). head_plate is part of this part now: the separate head_armor part was removed because it had toMain 0.0, so every shot at the plate had its damage vanish instead of reaching main health - and breaking it hid the whole head. HD2 has no separate head-armour part either."
+    },
+    "body": {
+      "index": 2,
+      "bones": [
+        "boss",
+        "r_collar",
+        "l_collar"
+      ],
+      "armor": 2,
+      "partHp": 250,
+      "durability": 0.2,
+      "toMain": 1.0,
+      "onDestroyed": "NONE",
+      "tags": [
+        "core"
+      ]
+    },
+    "abdomen": {
+      "index": 3,
+      "bones": [
+        "spine_lower_1",
+        "spine_lower_2",
+        "spine_lower_3",
+        "spine_lower_4"
+      ],
+      "armor": 0,
+      "partHp": 120,
+      "durability": 0.6,
+      "toMain": 1.0,
+      "onDestroyed": "NONE",
+      "tags": [
+        "weak_point",
+        "soft_target"
+      ]
+    },
+    "claw_left": {
+      "index": 4,
+      "bones": [
+        "l_claw_1",
+        "l_claw_2",
+        "l_claw_3",
+        "l_claw_5",
+        "l_shoulder_shield"
+      ],
+      "armor": 1,
+      "partHp": 75,
+      "durability": 0.0,
+      "toMain": 0.4,
+      "onDestroyed": "DISABLE_ATTACK_LEFT",
+      "tags": [
+        "limb",
+        "attack_limb",
+        "side_left"
+      ],
+      "brokenVisual": {
+        "hideBones": [
+          "l_claw_1"
+        ]
+      }
+    },
+    "claw_right": {
+      "index": 5,
+      "bones": [
+        "r_claw_1",
+        "r_claw_2",
+        "r_claw_3",
+        "r_claw_4",
+        "r_claw_5",
+        "r_claw_6",
+        "r_shoulder_shield"
+      ],
+      "armor": 1,
+      "partHp": 75,
+      "durability": 0.0,
+      "toMain": 0.4,
+      "onDestroyed": "DISABLE_ATTACK_RIGHT",
+      "tags": [
+        "limb",
+        "attack_limb",
+        "side_right"
+      ],
+      "brokenVisual": {
+        "hideBones": [
+          "r_claw_1"
+        ]
+      }
+    },
+    "leg_fl": {
+      "index": 6,
+      "bones": [
+        "l_front_leg_1",
+        "l_front_leg_2",
+        "l_front_leg_3"
+      ],
+      "armor": 1,
+      "partHp": 75,
+      "durability": 0.0,
+      "toMain": 0.4,
+      "onDestroyed": "SLOW_MOVEMENT",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "front_leg"
+      ],
+      "brokenVisual": {
+        "hideBones": [
+          "l_front_leg_1"
+        ]
+      }
+    },
+    "leg_fr": {
+      "index": 7,
+      "bones": [
+        "r_front_leg_1",
+        "r_front_leg_2",
+        "r_front_leg_3"
+      ],
+      "armor": 1,
+      "partHp": 75,
+      "durability": 0.0,
+      "toMain": 0.4,
+      "onDestroyed": "SLOW_MOVEMENT",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "front_leg"
+      ],
+      "brokenVisual": {
+        "hideBones": [
+          "r_front_leg_1"
+        ]
+      }
+    },
+    "leg_rl": {
+      "index": 8,
+      "bones": [
+        "l_rear_leg_1",
+        "l_rear_leg_2",
+        "l_rear_leg_3"
+      ],
+      "armor": 1,
+      "partHp": 75,
+      "durability": 0.0,
+      "toMain": 0.4,
+      "onDestroyed": "SLOW_MOVEMENT",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "rear_leg"
+      ],
+      "brokenVisual": {
+        "hideBones": [
+          "l_rear_leg_1"
+        ]
+      }
+    },
+    "leg_rr": {
+      "index": 9,
+      "bones": [
+        "r_rear_leg_1",
+        "r_rear_leg_2",
+        "r_rear_leg_3"
+      ],
+      "armor": 1,
+      "partHp": 75,
+      "durability": 0.0,
+      "toMain": 0.4,
+      "onDestroyed": "SLOW_MOVEMENT",
+      "tags": [
+        "limb",
+        "movement_limb",
+        "rear_leg"
+      ],
+      "brokenVisual": {
+        "hideBones": [
+          "r_rear_leg_1"
+        ]
+      }
+    }
+  },
+  "hitVolumes": {
+    "body": {
+      "min": [
+        -0.28175,
+        0.36572,
+        -0.3755
+      ],
+      "max": [
+        0.28175,
+        1.07113,
+        0.38112
+      ]
+    },
+    "head": {
+      "min": [
+        -0.25925,
+        0.66887,
+        -0.61764
+      ],
+      "max": [
+        0.25925,
+        1.15237,
+        -0.11887
+      ]
+    },
+    "abdomen": {
+      "min": [
+        -0.19522,
+        0.46637,
+        0.19388
+      ],
+      "max": [
+        0.19522,
+        0.83281,
+        1.15675
+      ]
+    },
+    "claw_right": {
+      "min": [
+        0.08695,
+        0.48957,
+        -1.11069
+      ],
+      "max": [
+        0.45885,
+        0.92216,
+        -0.11908
+      ]
+    },
+    "claw_left": {
+      "min": [
+        -0.45885,
+        0.48957,
+        -1.11069
+      ],
+      "max": [
+        -0.08695,
+        0.92216,
+        -0.11908
+      ]
+    },
+    "leg_fr": {
+      "min": [
+        0.10667,
+        -0.01087,
+        -0.46276
+      ],
+      "max": [
+        0.86922,
+        0.83195,
+        0.0382
+      ]
+    },
+    "leg_fl": {
+      "min": [
+        -0.86922,
+        -0.01087,
+        -0.46276
+      ],
+      "max": [
+        -0.10667,
+        0.83195,
+        0.0382
+      ]
+    },
+    "leg_rr": {
+      "min": [
+        0.067,
+        -0.03104,
+        0.09757
+      ],
+      "max": [
+        0.66436,
+        0.77,
+        0.74975
+      ]
+    },
+    "leg_rl": {
+      "min": [
+        -0.66436,
+        -0.03104,
+        0.09757
+      ],
+      "max": [
+        -0.067,
+        0.77,
+        0.74975
+      ]
+    }
+  },
+  "hitVolumesCrawl": {
+    "body": {
+      "min": [
+        -0.2844,
+        -0.00891,
+        -0.37748
+      ],
+      "max": [
+        0.28041,
+        0.71993,
+        0.37626
+      ]
+    },
+    "head": {
+      "min": [
+        -0.26164,
+        0.31516,
+        -0.60536
+      ],
+      "max": [
+        0.25685,
+        0.85752,
+        -0.17906
+      ]
+    },
+    "abdomen": {
+      "min": [
+        -0.19379,
+        0.00701,
+        0.1516
+      ],
+      "max": [
+        0.19664,
+        0.40264,
+        1.15251
+      ]
+    },
+    "claw_right": {
+      "min": [
+        0.08602,
+        -0.01815,
+        -1.07537
+      ],
+      "max": [
+        0.47099,
+        0.44542,
+        -0.1066
+      ]
+    },
+    "claw_left": {
+      "min": [
+        -0.47212,
+        -0.01821,
+        -1.07808
+      ],
+      "max": [
+        -0.08579,
+        0.44787,
+        -0.10703
+      ]
+    },
+    "leg_fr": {
+      "min": [
+        0.1241,
+        -0.01806,
+        -0.471
+      ],
+      "max": [
+        0.94963,
+        0.71213,
+        0.02566
+      ]
+    },
+    "leg_fl": {
+      "min": [
+        -0.94903,
+        -0.01817,
+        -0.471
+      ],
+      "max": [
+        -0.12086,
+        0.71205,
+        0.02579
+      ]
+    },
+    "leg_rr": {
+      "min": [
+        0.07348,
+        -0.01696,
+        0.08683
+      ],
+      "max": [
+        0.75667,
+        0.59295,
+        0.91487
+      ]
+    },
+    "leg_rl": {
+      "min": [
+        -0.75619,
+        -0.01705,
+        0.08718
+      ],
+      "max": [
+        -0.06729,
+        0.59206,
+        0.91488
+      ]
+    }
+  },
+  "_hitVolumesCrawlComment": "Baked from the crawl/crawl_front collapse pose by gen_collapse_poses.py. The shipped hitVolumes describe the BIND pose only and the resolver applies no bone transform, so while the creature is collapsed these are the ones that match what the player sees. Regenerate both together or not at all.",
+  "_hitVolumesComment": "conservative refined poly_mesh bounds in model-local blocks."
+}
